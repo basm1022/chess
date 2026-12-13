@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مدرّب الشطرنج</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<style>
+:root{--bg:#1a1d23;--p:#23272f;--p2:#2d323c;--t:#eceef2;--m:#8f98a8;--a:#f2b632;--g:#769656;--r:#ff6b6b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.8 Tajawal,"Segoe UI",Tahoma,sans-serif}
+#sb{position:fixed;top:0;right:0;bottom:0;width:190px;background:#15181d;border-left:1px solid #262b34;padding:14px 10px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.lg{font-size:22px;color:var(--a);display:flex;gap:8px;align-items:center;padding:0 6px 10px}.lg b{font-size:18px;color:var(--t)}
+nav{display:flex;flex-direction:column;gap:6px;flex:1}
+button,select,input,textarea{font:inherit;color:var(--t);background:var(--p2);border:1px solid #373e4b;border-radius:10px;padding:5px 12px}
+button{cursor:pointer;transition:.15s;border-bottom:3px solid #1a1d23}button:hover{background:#383f4c}button:active{transform:translateY(2px);border-bottom-width:1px}
+nav button{text-align:start;display:flex;gap:10px;align-items:center;padding:10px 12px;background:#20242c;font-weight:700}nav button span{font-size:20px}
+button.on{background:#3a3220;border-color:var(--a);color:var(--a)}
+main{margin-right:200px;padding:14px 18px;max-width:1180px}section{display:none}section.on{display:block;animation:in .3s}@keyframes in{from{opacity:0}}
+.an{display:grid;grid-template-columns:minmax(300px,600px) minmax(300px,1fr);gap:18px;align-items:start}.grid{display:grid;grid-template-columns:minmax(300px,520px) 1fr;gap:14px}
+@media(max-width:900px){.an,.grid{grid-template-columns:1fr}#sb{top:auto;width:100%;height:64px;flex-direction:row;padding:6px;border:0;border-top:1px solid #262b34}.lg{display:none}nav{flex-direction:row;gap:3px}nav button{flex:1;flex-direction:column;gap:0;font-size:11px;padding:4px;text-align:center;line-height:1.3}main{margin:0;padding:10px 8px 80px}}
+.card{background:var(--p);border:1px solid #2b313c;border-radius:14px;padding:12px;margin-bottom:12px}
+.pl{display:flex;gap:10px;align-items:center;background:var(--p);border-radius:8px;padding:2px 12px;margin:0 0 6px 0;width:fit-content;min-width:150px;border:1px solid #2b313c;direction:ltr}.pl small{background:#15181d;border-radius:6px;padding:0 6px}
+.bw{display:flex;gap:6px;direction:ltr}#eb{width:18px;background:#2a2d33;border-radius:4px;position:relative;overflow:hidden;flex:none}
+#ebf{position:absolute;bottom:0;width:100%;background:#f1f1f1;height:50%;transition:height .6s}
+.board{flex:1;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border-radius:6px;overflow:hidden;box-shadow:0 14px 34px #0009;direction:ltr;user-select:none;container-type:inline-size}
+.sq{display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:9.5cqw;position:relative}.l{background:#eeeed2}.d{background:#769656}
+.cd{position:absolute;font-size:2.4cqw;line-height:1;font-weight:700;opacity:.8}.l .cd{color:#769656}.d .cd{color:#eeeed2}
+.last{box-shadow:inset 0 0 0 100px #f5e64a66}.sel{box-shadow:inset 0 0 0 100px #f2b63299}.hl{box-shadow:inset 0 0 0 4px var(--a)}
+.sq i{font-style:normal;line-height:1;animation:pop .22s}@keyframes pop{from{transform:scale(.75)}}
+i.w{color:#fff;text-shadow:0 0 2px #000,0 1px 3px #000}i.b{color:#161a22;text-shadow:0 0 1px #fff9}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.strip{display:flex;gap:6px;direction:ltr;margin-top:8px;background:#15181d;border-radius:12px;padding:6px;align-items:center}
+#ml{flex:1;overflow-x:auto;white-space:nowrap;position:relative;scrollbar-width:none;direction:ltr}.mv{display:inline-block;padding:3px 10px;border-radius:8px;cursor:pointer;font-weight:700}.mv.cur{background:#3a3220;box-shadow:0 0 0 2px var(--a)}.mv u{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-start:5px}
+.ctl{display:flex;gap:6px;justify-content:center;margin:8px 0;direction:ltr;align-items:center}#ebt{min-width:60px;text-align:center;color:var(--a);font-weight:700;font-size:18px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;padding:8px}
+.coach{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}.av{font-size:44px;line-height:1;background:#2f3a22;border-radius:50%;width:62px;height:62px;display:flex;align-items:center;justify-content:center;flex:none}
+.bub2{background:#f4f4f4;color:#1c1f26;border-radius:14px;padding:10px 14px;flex:1;position:relative}.bub2 small{color:#555}.bub2 b{color:inherit}
+#gr{width:100%;border-radius:10px;cursor:pointer;margin-bottom:10px}
+.rg{display:grid;grid-template-columns:1fr 1.2fr 1fr;text-align:center;direction:ltr;gap:3px 6px;background:var(--p);border-radius:12px;padding:10px;align-items:center}.rg b{font-size:20px;background:#15181d;border-radius:8px}.rg i{font-style:normal;color:var(--m)}.rg span,.rg small{font-size:13px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}input,textarea{flex:1;min-width:120px}textarea{width:100%;height:90px;direction:ltr}
+#gl{max-height:300px;overflow:auto}.g{padding:5px 8px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}.g:hover{background:var(--p2)}
+.pb{display:none;height:6px;background:#ccc;border-radius:4px;overflow:hidden;margin:6px 0}#pbf{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+small,.m{color:var(--m)}#ex p{margin:6px 0}.ok{color:#7bd88f}.no{color:var(--r)}.bub2 .ok{color:#2a7a3b}.bub2 .no{color:#c0392b}
+.sts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.st{background:var(--p2);border-radius:10px;padding:8px;text-align:center}.st b{display:block;font-size:22px;color:var(--a)}
+table{width:100%;border-collapse:collapse}td,th{padding:4px 6px;border-bottom:1px solid #2b313c;text-align:start}
+.bub{padding:8px 12px;border-radius:12px;margin:6px 0;max-width:92%;animation:in .3s}.u{background:#3a3220;margin-inline-start:auto}.c{background:var(--p2)}#chat{max-height:380px;overflow:auto}
+</style></head><body>
+<aside id="sb"><div class="lg">♞<b>مدرّب</b></div><nav id="nav"></nav><button id="snd">🔊</button></aside>
+<main>
+<section id="v-an" class="on"><div class="an"><div>
+<div class="pl" id="pt"></div>
+<div class="bw"><div id="eb"><div id="ebf"></div></div><div id="bdA" class="board"></div></div>
+<div class="pl" id="pbm" style="margin-top:6px"></div>
+<div class="strip"><button data-n="-">‹</button><div id="ml"></div><button data-n="+">›</button></div>
+<div class="ctl"><button data-n="s">⏮</button><span id="ebt"></span><button data-n="e">⏭</button><button id="flip">⇅</button></div></div>
+<div><div class="tabs"><button data-rt="r" class="on">📊 التقرير</button><button data-rt="g">📥 المباريات</button></div>
+<div id="rp-r"><div class="coach"><div class="av">♞</div><div class="bub2"><div id="hdr"></div><div class="pb"><i id="pbf"></i></div><div id="ex"><span class="m">افتح مباراة من تبويب «المباريات».</span></div></div></div>
+<svg id="gr" viewBox="0 0 300 60"></svg><div id="rep"></div></div>
+<div id="rp-g" hidden><div class="card"><div class="row"><input id="un" placeholder="اسم مستخدم Chess.com"><button id="ld">جلب المباريات</button><button id="pgnb">PGN</button></div>
+<textarea id="pgn" hidden placeholder="الصق ملف PGN هنا"></textarea><div class="row" id="pgr" hidden><button id="pgo">افتح PGN</button></div>
+<div class="row"><small>عمق التحليل</small><select id="dp"><option>10</option><option selected>12</option><option>14</option></select><small>أنا ألعب بـ</small><select id="mc"><option value="">تلقائي</option><option value="w">الأبيض</option><option value="b">الأسود</option></select><button id="ba">حلّل آخر 5</button></div>
+<div id="gl"></div></div></div></div></div></section>
+
+<section id="v-pz"><div class="grid"><div><div id="bdP" class="board"></div></div><div>
+<div class="card"><div class="row"><select id="pm"><option value="mine">من أخطائي</option><option value="retry">إعادة الفاشلة</option><option value="li">ألغاز Lichess</option></select>
+<select id="th"><option value="mix">أي موضوع</option><option value="fork">شوكة</option><option value="pin">تثبيت</option><option value="skewer">سيخ</option><option value="discoveredAttack">هجوم مكتشف</option><option value="mateIn1">مات في 1</option><option value="mateIn2">مات في 2</option><option value="mateIn3">مات في 3</option><option value="backRankMate">الصف الأخير</option><option value="hangingPiece">قطعة معلقة</option><option value="trappedPiece">قطعة محاصرة</option><option value="deflection">إبعاد</option><option value="attraction">طُعم</option><option value="intermezzo">نقلة بينية</option><option value="capturingDefender">إزالة المدافع</option></select>
+<select id="df"><option value="easier">سهل</option><option value="normal" selected>متوسط</option><option value="harder">صعب</option></select>
+<label><input type="checkbox" id="tm" style="flex:none"> مؤقت 45ث</label></div>
+<div class="row"><button id="pn">لغز جديد</button><button id="ph">تلميح</button><button id="pr">اعرض الحل</button><b id="ptm"></b></div>
+<div id="pmsg" class="m">اضغط «لغز جديد».</div></div>
+<div class="card"><b>نسبة نجاحك حسب النوع</b><div id="pst"></div></div></div></div></section>
+
+<section id="v-op"><div class="grid"><div><div id="bdO" class="board"></div>
+<div class="ctl"><button id="o-">◀</button><button id="o+">▶</button><button id="ot">تدرّب</button></div></div>
+<div><div class="card" id="ol"></div><div class="card" id="oi">اختر افتتاحية.</div></div></div></section>
+
+<section id="v-st"><div id="st"></div></section>
+
+<section id="v-co"><div class="card"><div id="chat"></div><div class="row" id="chips" style="margin-top:8px"></div>
+<div class="row"><input id="cq" placeholder="اسأل المدرب..."><button id="cs">إرسال</button></div></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const V={P:1,N:3,B:3,R:5,Q:9,K:99},G={P:'♟',N:'♞',B:'♝',R:'♜',Q:'♛',K:'♚'};
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,wp=c=>50+50*(2/(1+Math.exp(-.00368208*c))-1);
+const DB=JSON.parse(localStorage.getItem('cc')||'{"g":{},"pz":{},"fail":{}}'),sv=()=>{try{localStorage.setItem('cc',JSON.stringify(DB))}catch(e){}};
+let AC,mute=false,busy=0,CC=[],S={rec:null,ply:0,fens:[],flip:false};
+function tone(f,d,t='sine',v=.07,dl=0){if(mute)return;AC=AC||new(window.AudioContext||webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+dl;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d)}
+const SND={move:()=>tone(330,.07,'triangle'),cap:()=>{tone(190,.12,'square',.04);tone(120,.15,'triangle')},chk:()=>tone(680,.15,'square',.035),ok:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,'sine',.06,i*.09)),bad:()=>[330,262,196].forEach((f,i)=>tone(f,.2,'sawtooth',.035,i*.1))};
+$('#snd').onclick=e=>{mute=!mute;e.target.textContent=mute?'🔇':'🔊'};
+const CLS=[['ممتازة','#5eead4'],['جيدة','#7bd88f'],['دقيقة','#a8d48a'],['خطأ بسيط','#f5c451'],['خطأ','#f59e51'],['خطأ فادح','#ff7a5a'],['بلندر','#ff4d4d']];
+const cI=(l,b)=>b||l<=1?0:l<3?1:l<6?2:l<10?3:l<20?4:l<30?5:6;
+const TX={fork:['شوكة / هجوم مزدوج','كانت لديك نقلة تهاجم قطعتين معًا فيخسر الخصم إحداهما.','قبل كل نقلة اسأل: أي نقلة تهاجم قطعتين في وقت واحد؟ ابدأ بالحصان والوزير.'],
+pin:['تثبيت','نقلة تثبّت قطعة أمام قطعة أغلى منها فلا تستطيع الحركة.','ابحث عن القطع المصطفة مع الملك أو الوزير على خط واحد.'],
+skewer:['سيخ','نقلة تهاجم قطعة غالية فتهرب وتترك خلفها قطعة تؤخذ.','انتبه للقطع الثمينة المصطفة على خط واحد.'],
+hang:['قطعة معلقة للخصم','كانت هناك قطعة للخصم بلا حماية وكان يمكن أخذها.','قبل أي خطة: مرّ على قطع الخصم واسأل أيها غير محمية؟'],
+backrank:['تكتيك الصف الأخير','كش مات على الصف الأخير لأن ملك الخصم محاصر ببيادقه.','تحقق إن كان ملك الخصم بلا مربع هروب على صفه الأخير.'],
+mate1:['كش مات مباشر','كانت هناك نقلة كش مات.','جرّب كل الشاهات أولًا؛ كل شاه قد يكون مات.'],
+capture:['أخذ إجباري','أخذ هذه القطعة كان يغيّر التقييم لصالحك.','احسب كل الأخذات المتاحة قبل النقلة الهادئة.'],
+check:['شاه قوي','نقلة شاه كانت تفرض رد الخصم وتكسب الأفضلية.','ابدأ حساباتك بالشاهات ثم الأخذات ثم التهديدات.'],
+missedMate:['تفويت كش مات','كان هناك كش مات إجباري.','إذا كان ملك الخصم مكشوفًا فاحسب الشاهات حتى النهاية.'],
+missedWin:['فرصة فوز ضائعة','كنت في وضع رابح وأضعته بهذه النقلة.','عند التفوق لا تتعجل: افحص تهديدات الخصم ثم بسّط الموقف.'],
+lost:['ترك قطعة معلقة','نقلتك سمحت للخصم بكسب مادة.','قبل أن تترك يدك القطعة: هل أصبحت أي قطعة لك مهددة أو بلا حماية؟'],
+opening:['خطأ في الافتتاحية','نقلة ضعيفة في أول 10 نقلات.','اتبع المبادئ: المركز، تطوير القطع، تبييت الملك.'],
+endgame:['خطأ في النهاية','نقلة خاطئة في موقف قليل القطع.','نشّط الملك، حرّك البيادق الحرة، واحسب بدقة.']};
+const TN=t=>TX[t]?TX[t][0]:({mistake:'خطأ تكتيكي',mateIn1:'مات في 1',mateIn2:'مات في 2',mateIn3:'مات في 3',discoveredAttack:'هجوم مكتشف',backRankMate:'الصف الأخير',hangingPiece:'قطعة معلقة',trappedPiece:'قطعة محاصرة',deflection:'إبعاد',attraction:'طُعم',intermezzo:'نقلة بينية',capturingDefender:'إزالة المدافع'}[t]||t);
+const fm=e=>e[1]===0?'#':e[1]!=null?(e[1]>0?'+':'-')+'M'+Math.abs(e[1]):(e[0]>=0?'+':'')+(e[0]/100).toFixed(1);
+const san=(f,u)=>{try{const m=new Chess(f).move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});return m?m.san:u}catch(e){return u}};
+const cnt=f=>(f.split(' ')[0].match(/[a-zA-Z]/g)||[]).length,lastOf=g=>{const h=g.history({verbose:true}),m=h[h.length-1];return m?[m.from,m.to]:[]};
+function drawBoard(el,fen,o={}){const b=fen.split(' ')[0].split('/').map(r=>{const a=[];for(const c of r)isNaN(c)?a.push(c):a.push(...Array(+c).fill(''));return a});let h='';
+for(let i=0;i<64;i++){const r=o.flip?7-(i>>3):i>>3,c=o.flip?7-(i&7):i&7,sq='abcdefgh'[c]+(8-r),p=b[r][c];
+h+=`<div class="sq ${(r+c)%2?'d':'l'}${(o.last||[]).includes(sq)?' last':''}${o.sel==sq?' sel':''}${(o.hl||[]).includes(sq)?' hl':''}" data-s="${sq}">${c==(o.flip?7:0)?`<b class="cd" style="top:2px;left:3px">${8-r}</b>`:''}${r==(o.flip?0:7)?`<b class="cd" style="bottom:1px;right:3px">${'abcdefgh'[c]}</b>`:''}${p?`<i class="${p<'a'?'w':'b'}">${G[p.toUpperCase()]}\uFE0E</i>`:''}</div>`}
+el.innerHTML=h;el.onclick=o.click?e=>{const s=e.target.closest('.sq');s&&o.click(s.dataset.s)}:null}
+function pick(st,s){const g=st.g;if(st.sel){const m=g.moves({verbose:true}).find(x=>x.from==st.sel&&x.to==s&&(!x.promotion||x.promotion=='q'));if(m){st.sel=null;return m}}const pc=g.get(s);st.sel=pc&&pc.color==g.turn()?s:null}
+const snd=(m,g)=>g.in_check()?SND.chk():m.captured?SND.cap():SND.move();
+const shake=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
+/* ---------- Stockfish ---------- */
+let SF,sfQ=Promise.resolve();
+function sfEval(fen,depth){return sfQ=sfQ.then(()=>new Promise(res=>{if(!SF){SF=new Worker(URL.createObjectURL(new Blob(["importScripts('https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js')"])));SF.postMessage('uci')}
+let last={};SF.onmessage=e=>{const l=typeof e.data=='string'?e.data:'';let m;if(l.startsWith('info')&&(m=l.match(/score (cp|mate) (-?\d+)/)))last={t:m[1],v:+m[2]};
+if(l.startsWith('bestmove')){const s=fen.split(' ')[1]=='w'?1:-1,mt=last.t=='mate';res({cp:(mt?Math.sign(last.v)*(10000-Math.abs(last.v)*10):(last.v||0))*s,mate:mt?last.v*s:null,best:l.split(' ')[1]})}};
+SF.postMessage('position fen '+fen);SF.postMessage('go depth '+depth)}))}
+/* ---------- tactics ---------- */
+const D={B:[[1,1],[1,-1],[-1,1],[-1,-1]],R:[[1,0],[-1,0],[0,1],[0,-1]]};D.Q=D.B.concat(D.R);
+function tactic(fen,u){try{const g=new Chess(fen),me=g.turn(),m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});if(!m)return;
+if(g.in_checkmate()){const b=g.board();return[b[0],b[7]].some(r=>r.some(q=>q&&q.type=='k'&&q.color!=me))?'backrank':'mate1'}
+const p=m.piece.toUpperCase(),a=g.fen().split(' ');a[1]=me;a[3]='-';let tg=[];try{tg=new Chess(a.join(' ')).moves({verbose:true}).filter(x=>x.from==m.to&&x.captured)}catch(e){}
+if(tg.filter(x=>V[x.captured.toUpperCase()]>V[p]).length>=2)return'fork';
+const bd=g.board(),c0='abcdefgh'.indexOf(m.to[0]),r0=8-m.to[1];
+for(const [dc,dr] of D[p]||[]){let c=c0+dc,r=r0+dr,f=null;while(c>=0&&c<8&&r>=0&&r<8){const q=bd[r][c];if(q){if(q.color==me)break;if(!f)f=q;else{const va=V[f.type.toUpperCase()],vb=V[q.type.toUpperCase()];if(va>1&&va<vb&&vb>=5)return'pin';if(va>=5&&va>vb&&vb>=3)return'skewer';break}}c+=dc;r+=dr}}
+if(m.captured&&V[m.captured.toUpperCase()]>=3&&!g.moves({verbose:true}).some(x=>x.to==m.to&&x.captured))return'hang';
+if(g.in_check())return'check';if(m.captured)return'capture'}catch(e){}}
+/* ---------- analysis ---------- */
+function build(r){const g=new Chess(),f=[g.fen()],u=[];r.moves.forEach(m=>{const x=g.move(m);u.push(x.from+x.to+(x.promotion||''));f.push(g.fen())});r.u=u;return f}
+async function analyze(r,depth,prog){const f=build(r),ev=[];
+for(let i=0;i<f.length;i++){prog(i/f.length);const t=new Chess(f[i]);
+if(t.in_checkmate())ev.push({cp:t.turn()=='w'?-10000:10000,mate:0,best:null});else if(t.game_over())ev.push({cp:0,mate:null,best:null});else ev.push(await sfEval(f[i],depth))}
+r.ev=ev.map(e=>[e.cp,e.mate,e.best]);classify(r,f)}
+function classify(r,f){r.cl=[];r.ls=[];r.tg=[];
+for(let i=0;i<r.moves.length;i++){const s=i%2?-1:1,a=r.ev[i],b=r.ev[i+1],pa=s>0?wp(a[0]):100-wp(a[0]),pb=s>0?wp(b[0]):100-wp(b[0]),best=a[2]&&a[2]==r.u[i],l=best?0:Math.max(0,pa-pb),t=[];
+r.ls.push(l);r.cl.push(cI(l,best));
+if(l>=6){if(a[1]!=null&&a[1]*s>0&&!(b[1]!=null&&b[1]*s>0))t.push('missedMate');else if(pa>=80&&pb<60)t.push('missedWin');
+const x=a[2]&&tactic(f[i],a[2]);x&&t.push(x);
+if(b[2]&&l>=10){const q=new Chess(f[i+1]).move({from:b[2].slice(0,2),to:b[2].slice(2,4),promotion:b[2][4]});q&&q.captured&&V[q.captured.toUpperCase()]>=3&&t.push('lost')}
+if(i<20)t.push('opening');if(cnt(f[i])<=12)t.push('endgame')}
+r.tg.push(t)}
+const k=r.me=='w'?0:1;r.acc=avg(r.ls.filter((_,i)=>i%2==k).map(l=>Math.max(0,Math.min(100,103.17*Math.exp(-.04354*l)-3.17))))}
+function explain(p){const r=S.rec;if(p<1)return'<span class="m">اختر نقلة لعرض تحليلها.</span>';if(!r.ev)return'<span class="m">لم تُحلَّل بعد — اضغط «حلّل المباراة».</span>';
+const i=p-1,c=CLS[r.cl[i]],e=r.ev[i],f=r.ev[i+1],l=r.ls[i];
+let h=`<b style="color:${c[1]}">${r.moves[i]} — ${c[0]}</b> <small>(${fm(e)} ← ${fm(f)})</small>`;
+if(l>=6){h+=`<p>الأفضل: <b>${san(S.fens[i],e[2]||'')}</b> — نقلتك خسّرتك نحو ${l.toFixed(0)}% من فرص الفوز.</p>`;
+r.tg[i].forEach(t=>{const x=TX[t];if(x)h+=`<p>🎯 <b>${x[0]}</b>: ${x[1]}${t=='missedMate'&&e[1]?` (مات في ${Math.abs(e[1])})`:''}<br>💡 لماذا فاتك وكيف تتعرف عليه: ${x[2]}</p>`});
+if(f[2])h+=`<p>أفضل رد للخصم بعد نقلتك: <b>${san(S.fens[i+1],f[2])}</b></p>`}else h+='<p class="m">نقلة سليمة.</p>';return h}
+/* ---------- game view ---------- */
+function open(r){S.rec=r;S.fens=build(r);S.flip=r.me=='b';
+$('#ml').innerHTML=r.moves.map((m,i)=>`<span class="mv" data-p="${i+1}">${m}${r.cl?`<u style="background:${CLS[r.cl[i]][1]}"></u>`:''}</span>`).join('');bars();report();$('[data-rt=r]').click();
+$('#hdr').innerHTML=`<b>${r.w} (${r.wr||'?'}) ضد ${r.bl} (${r.br||'?'})</b> <small>${r.op||''} · ${r.res=='W'?'فوز':r.res=='L'?'خسارة':'تعادل'}${r.ev?' · الدقة '+r.acc.toFixed(0)+'%':''}</small> ${r.ev?'':'<button id="an">حلّل المباراة</button>'}`;
+const b=$('#an');if(b)b.onclick=()=>runAn(r);go(0)}
+function bars(){const r=S.rec;if(!r)return;const w=`<b>${r.w}</b><small>${r.wr||''}</small>`,b=`<b>${r.bl}</b><small>${r.br||''}</small>`;$('#pt').innerHTML=S.flip?w:b;$('#pbm').innerHTML=S.flip?b:w}
+const accS=(r,k)=>avg(r.ls.filter((_,i)=>i%2==k).map(l=>Math.max(0,Math.min(100,103.17*Math.exp(-.04354*l)-3.17))));
+function report(){const r=S.rec;if(!r||!r.ev){$('#rep').innerHTML='';return}const c=[[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]];r.cl.forEach((x,i)=>c[i%2][x]++);
+$('#rep').innerHTML=`<div class="rg"><small>${r.w}</small><span></span><small>${r.bl}</small><b>${accS(r,0).toFixed(1)}</b><span>الدقة</span><b>${accS(r,1).toFixed(1)}</b>${CLS.map((k,j)=>`<i>${c[0][j]}</i><span style="color:${k[1]}">${k[0]}</span><i>${c[1][j]}</i>`).join('')}<b>${r.wr||'—'}</b><span>التصنيف</span><b>${r.br||'—'}</b></div>`}
+$$('[data-rt]').forEach(b=>b.onclick=()=>{$$('[data-rt]').forEach(x=>x.classList.toggle('on',x==b));$('#rp-r').hidden=b.dataset.rt!='r';$('#rp-g').hidden=b.dataset.rt!='g'});
+$('#ml').onclick=e=>{const m=e.target.closest('.mv');m&&go(+m.dataset.p,1)};
+function go(p,s){const r=S.rec;if(!r)return;p=Math.max(0,Math.min(r.moves.length,p));S.ply=p;
+drawBoard($('#bdA'),S.fens[p],{flip:S.flip,last:p?[S.rec.u[p-1].slice(0,2),S.rec.u[p-1].slice(2,4)]:[]});
+const e=r.ev&&r.ev[p];$('#ebf').style.height=(e?wp(e[0]):50)+'%';$('#ebt').textContent=e?fm(e):'';
+$('#ex').innerHTML=explain(p);$$('.mv').forEach(x=>x.classList.toggle('cur',+x.dataset.p==p));{const cu=$('.mv.cur');cu&&($('#ml').scrollLeft=cu.offsetLeft-$('#ml').clientWidth/2)}graph();
+if(s&&p){const m=r.moves[p-1];/[+#]/.test(m)?SND.chk():/x/.test(m)?SND.cap():SND.move();if(r.cl&&r.cl[p-1]>=5)setTimeout(SND.bad,160)}}
+function graph(){const r=S.rec,v=$('#gr');if(!r||!r.ev){v.innerHTML='';return}const n=r.ev.length-1||1,X=i=>i/n*300,Y=e=>60-wp(e[0])*.6;
+v.innerHTML=`<rect width="300" height="60" fill="#0d1016"/><line x1="0" x2="300" y1="30" y2="30" stroke="#2d3650"/><polyline fill="none" stroke="#5eead4" stroke-width="1.5" points="${r.ev.map((e,i)=>X(i)+','+Y(e)).join(' ')}"/>`+r.cl.map((c,i)=>c>=4?`<circle cx="${X(i+1)}" cy="${Y(r.ev[i+1])}" r="3" fill="${CLS[c][1]}"/>`:'').join('')+`<line x1="${X(S.ply)}" x2="${X(S.ply)}" y2="60" stroke="#fff7"/>`}
+$('#gr').onclick=e=>{const b=e.currentTarget.getBoundingClientRect();go(Math.round((e.clientX-b.left)/b.width*S.rec.moves.length),1)};
+$$('[data-n]').forEach(b=>b.onclick=()=>{const k=b.dataset.n;go(k=='s'?0:k=='e'?999:S.ply+(k=='+'?1:-1),1)});
+$('#flip').onclick=()=>{S.flip=!S.flip;bars();go(S.ply)};
+addEventListener('keydown',e=>{if($('#v-an').classList.contains('on')&&!/INPUT|TEXTAREA/.test(e.target.tagName)){if(e.key=='ArrowLeft')go(S.ply+1,1);if(e.key=='ArrowRight')go(S.ply-1,1)}});
+async function runAn(r){if(busy)return;busy=1;$('.pb').style.display='block';try{await analyze(r,+$('#dp').value,p=>$('#pbf').style.width=p*100+'%')}catch(e){$('#ex').textContent='فشل تشغيل Stockfish: تحقق من الاتصال.';busy=0;return}
+busy=0;$('.pb').style.display='none';DB.g[r.id]=r;sv();open(r);listGames()}
+function recFrom(pgn){const g=new Chess();if(!g.load_pgn(pgn,{sloppy:true}))return;const h=g.header(),u=$('#un').value.trim().toLowerCase(),sel=$('#mc').value;
+const me=sel||((h.Black||'').toLowerCase()==u&&u?'b':'w'),R=h.Result,res=R=='1/2-1/2'?'D':(R=='1-0')==(me=='w')&&R!='*'?'W':'L',seg=(h.ECOUrl||'').split('/').pop();
+const id=h.Link||(h.White+h.Black+h.Date+(h.StartTime||h.UTCTime||'')+g.history().length),d=(h.UTCDate||h.Date||'').replace(/\./g,'-');
+return DB.g[id]||{id,w:h.White,bl:h.Black,wr:h.WhiteElo,br:h.BlackElo,me,res,op:decodeURIComponent(seg).replace(/-/g,' ').replace(/ \d+\..*$/,''),d,t:Date.parse(d)||0,rr:+(me=='w'?h.WhiteElo:h.BlackElo)||0,moves:g.history()}}
+async function loadCC(){const u=$('#un').value.trim().toLowerCase();if(!u)return;$('#gl').textContent='جارٍ الجلب…';
+try{const a=(await(await fetch(`https://api.chess.com/pub/player/${u}/games/archives`)).json()).archives;let gs=[];for(const url of a.slice(-2).reverse())gs.push(...(await(await fetch(url)).json()).games.reverse());CC=gs.filter(x=>x.pgn).slice(0,30);listGames()}catch(e){$('#gl').textContent='تعذّر الجلب: تحقق من اسم المستخدم والاتصال.'}}
+function listGames(){const u=$('#un').value.trim().toLowerCase();$('#gl').innerHTML=CC.map((x,i)=>{const w=x.white.username.toLowerCase()==u,me=w?x.white:x.black,o=w?x.black:x.white,r=me.result=='win'?'<b class="ok">فوز</b>':['agreed','repetition','stalemate','insufficient','50move','timevsinsufficient'].includes(me.result)?'تعادل':'<b class="no">خسارة</b>';
+return`<div class="g" data-i="${i}"><span>${DB.g[x.url]?.ev?'✓ ':''}${o.username} (${o.rating})</span><span>${x.time_class} · ${r}</span></div>`}).join('')}
+$('#gl').onclick=e=>{const g=e.target.closest('.g');if(g){const r=recFrom(CC[g.dataset.i].pgn);r&&open(r)}};
+$('#ld').onclick=loadCC;$('#pgnb').onclick=()=>{$('#pgn').hidden=$('#pgr').hidden=!$('#pgn').hidden};
+$('#pgo').onclick=()=>{const r=recFrom($('#pgn').value);r?open(r):alert('PGN غير صالح')};
+$('#ba').onclick=async()=>{for(const x of CC.slice(0,5)){const r=recFrom(x.pgn);if(!r||r.ev)continue;$('#ba').textContent='يحلل '+r.bl+'…';await runAn(r)}$('#ba').textContent='حلّل آخر 5'};
+/* ---------- weakness / stats ---------- */
+function weak(){const c={};Object.values(DB.g).filter(r=>r.ev).forEach(r=>{const k=r.me=='w'?0:1;r.tg.forEach((t,i)=>{i%2==k&&t.forEach(x=>c[x]=(c[x]||0)+1)})});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>[k,TN(k),n])}
+const line=(pts,w,h)=>{if(pts.length<2)return'<small class="m">نحتاج مباراتين على الأقل.</small>';const mn=Math.min(...pts),mx=Math.max(...pts)||1,r=mx-mn||1;return`<svg viewBox="0 0 300 80" style="width:100%"><polyline fill="none" stroke="#5eead4" stroke-width="2" points="${pts.map((v,i)=>(i/(pts.length-1)*296+2)+','+(76-(v-mn)/r*72)).join(' ')}"/></svg><small>${mn} ← ${mx}</small>`};
+function stats(){const R=Object.values(DB.g).filter(r=>r.ev).sort((a,b)=>a.t-b.t),el=$('#st');
+if(!R.length){el.innerHTML='<div class="card">لا توجد مباريات محللة بعد. حلّل مباراة من تبويب التحليل وستظهر هنا إحصاءاتك الحقيقية.</div>';return}
+const c=[0,0,0],w={W:0,D:0,L:0},op={},wk={},ph=[[],[]];let ls=[];
+R.forEach(r=>{w[r.res]++;const k=r.me=='w'?0:1;r.ls.forEach((l,i)=>{if(i%2!=k)return;ls.push(l);l>=20?c[0]++:l>=10?c[1]++:l>=6&&c[2]++;ph[i<20?0:1].push(Math.max(0,103.17*Math.exp(-.04354*l)-3.17))});
+const o=op[r.op||'غير معروفة']=op[r.op||'غير معروفة']||[0,0,[]];o[0]++;o[1]+=r.res=='W';o[2].push(r.acc);
+const wn=Math.floor(r.t/6048e5);(wk[wn]=wk[wn]||[]).push(r.acc)});
+const W=weak(),tot=R.length,pz=Object.entries(DB.pz);
+el.innerHTML=`<div class="card"><div class="sts"><div class="st"><b>${R[R.length-1].rr||'—'}</b>تصنيفك الحالي</div><div class="st"><b>${tot}</b>مباريات محللة</div><div class="st"><b>${avg(R.map(r=>r.acc)).toFixed(0)}%</b>متوسط الدقة</div><div class="st"><b>${c[0]}</b>بلندرات</div><div class="st"><b>${c[1]}</b>أخطاء</div><div class="st"><b>${c[2]}</b>غير دقيقة</div><div class="st"><b>${avg(ls).toFixed(1)}%</b>متوسط خسارة النقلة</div></div></div>
+<div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><b>تطور Elo</b>${line(R.map(r=>r.rr).filter(Boolean))}</div><div class="card"><b>النتائج</b><p>فوز ${w.W} · تعادل ${w.D} · خسارة ${w.L} (نسبة الفوز ${(w.W/tot*100).toFixed(0)}%)</p><b>الدقة: افتتاحية ${avg(ph[0]).toFixed(0)}% · وسط/نهاية ${avg(ph[1]).toFixed(0)}%</b><p class="m">نقطة القوة: ${avg(ph[0])>=avg(ph[1])?'الافتتاحية':'اللعب بعد الافتتاحية'}</p></div></div>
+<div class="card"><b>أكثر 5 أخطاء تكررها</b><table>${W.map(x=>`<tr><td>${x[1]}</td><td>${x[2]} مرة</td><td class="m">${TX[x[0]]?TX[x[0]][2]:''}</td><td><button data-t="${x[0]}">تدرّب</button></td></tr>`).join('')||'<tr><td>لا أخطاء مسجلة 👏</td></tr>'}</table></div>
+<div class="card"><b>الافتتاحيات الأكثر استخدامًا</b><table>${Object.entries(op).sort((a,b)=>b[1][0]-a[1][0]).slice(0,6).map(([n,o])=>`<tr><td>${n}</td><td>${o[0]} مباراة</td><td>فوز ${(o[1]/o[0]*100).toFixed(0)}%</td><td>دقة ${avg(o[2]).toFixed(0)}%</td></tr>`).join('')}</table></div>
+<div class="card"><b>الدقة أسبوعيًا</b><table>${Object.entries(wk).slice(-4).map(([k,a])=>`<tr><td>${new Date(k*6048e5).toISOString().slice(0,10)}</td><td>${a.length} مباراة</td><td>${avg(a).toFixed(0)}%</td></tr>`).join('')}</table></div>
+<div class="card"><b>نجاحك في الألغاز</b><table>${pz.map(([k,v])=>`<tr><td>${TN(k)}</td><td>${v.ok}/${v.n}</td><td>${(v.ok/v.n*100).toFixed(0)}%</td></tr>`).join('')||'<tr><td class="m">لم تحل ألغازًا بعد.</td></tr>'}</table></div>`}
+$('#st').onclick=e=>{const t=e.target.dataset.t;if(t){PT=t;show('pz');$('#pm').value='mine';newPz()}};
+/* ---------- puzzles ---------- */
+let P=null,PT='',pi;
+function mine(m){const L=[],lim={easier:30,normal:20,harder:10}[$('#df').value];Object.values(DB.g).filter(r=>r.ev).forEach(r=>{const f=build(r),k=r.me=='w'?0:1;r.ls.forEach((l,i)=>{if(i%2!=k||l<lim||!r.ev[i][2])return;const key=r.id+':'+i,t=r.tg[i];
+if(m=='retry'&&!DB.fail[key])return;if(PT&&!t.includes(PT))return;L.push({key,fen:f[i],sol:[r.ev[i][2]],tag:t.find(x=>x!='opening'&&x!='endgame')||t[0]||'mistake',tags:t})})});return L}
+async function newPz(){if(busy)return;const m=$('#pm').value;$('#pmsg').textContent='…';let q;
+try{if(m=='li'){const th=$('#th').value,j=await(await fetch(`https://lichess.org/api/puzzle/next?${th=='mix'?'':'angle='+th+'&'}difficulty=${$('#df').value}`)).json(),g=new Chess();g.load_pgn(j.game.pgn);const s=j.puzzle.solution;if(!g.move({from:s[0].slice(0,2),to:s[0].slice(2,4),promotion:s[0][4]}))throw 0;g.undo();q={fen:g.fen(),sol:s,tag:j.puzzle.themes[0]||th,r:j.puzzle.rating}}
+else{const L=mine(m);if(!L.length){$('#pmsg').innerHTML=m=='retry'?'لا توجد ألغاز فاشلة 👏':'لا توجد أخطاء كافية — حلّل مباريات أولًا أو جرّب «ألغاز Lichess».';return}q=L[Math.random()*L.length|0]}}
+catch(e){$('#pmsg').textContent='تعذّر جلب لغز (تحقق من الاتصال).';return}
+P={...q,g:new Chess(q.fen),i:0,h:0,sel:null,done:0,bad:0,t0:Date.now()};pDraw();clearInterval(pi);pi=setInterval(()=>{if(!P||P.done)return clearInterval(pi);const s=(Date.now()-P.t0)/1e3|0;$('#ptm').textContent=s+'ث';if($('#tm').checked&&s>=45)fin(0)},500);
+$('#pmsg').innerHTML=`دورك: <b>${P.g.turn()=='w'?'الأبيض':'الأسود'}</b> — النوع: ${PT&&$('#pm').value=='mine'?'(مصفّى) ':''}${P.r?'التقييم '+P.r:'من أخطائك'}`}
+const pDraw=(hl)=>drawBoard($('#bdP'),P.g.fen(),{flip:new Chess(P.fen).turn()=='b',sel:P.sel,hl,last:lastOf(P.g),click:pClick});
+function pClick(s){if(!P||P.done)return;const m=pick(P,s);if(!m){pDraw();return}const exp=P.sol[P.i],u=m.from+m.to+(m.promotion||''),t=new Chess(P.g.fen());t.move(m);
+if(u==exp||t.in_checkmate()){P.g.move(m);snd(m,P.g);P.i++;if(P.i>=P.sol.length||t.in_checkmate()){pDraw();return fin(1)}
+pDraw();setTimeout(()=>{const o=P.sol[P.i],x=P.g.move({from:o.slice(0,2),to:o.slice(2,4),promotion:o[4]});snd(x,P.g);P.i++;pDraw();if(P.i>=P.sol.length)fin(1)},500)}
+else{P.bad++;SND.bad();shake($('#bdP'));P.sel=null;pDraw();$('#pmsg').innerHTML='<span class="no">ليست النقلة الصحيحة — حاول مجددًا.</span>'}}
+function fin(ok){if(P.done)return;P.done=1;const ok2=ok&&!P.bad&&!P.rv&&!P.h,s=DB.pz[P.tag]=DB.pz[P.tag]||{ok:0,n:0};s.n++;ok2&&s.ok++;
+if(P.key){ok2?delete DB.fail[P.key]:DB.fail[P.key]=1}sv();ok?SND.ok():SND.bad();const x=TX[P.tag];
+$('#pmsg').innerHTML=(ok?'<b class="ok">أحسنت! ✔</b>':'<b class="no">انتهى الوقت/الحل:</b>')+` الحل: <b>${san(P.fen,P.sol[0])}</b><br>${x?`${x[0]}: ${x[1]}<br>💡 ${x[2]}`:TN(P.tag)}`;pStat()}
+$('#pn').onclick=newPz;$('#pr').onclick=()=>{if(P&&!P.done){P.rv=1;P.g=new Chess(P.fen);pDraw([P.sol[0].slice(0,2),P.sol[0].slice(2,4)]);fin(0)}};
+$('#ph').onclick=()=>{if(!P||P.done)return;P.h++;const f=P.sol[P.i];if(P.h==1){pDraw([f.slice(0,2)]);$('#pmsg').textContent='تلميح 1: حرّك القطعة المضيئة.'}else if(P.h==2)$('#pmsg').textContent='تلميح 2: الفكرة — '+TN(P.tag);else{pDraw([f.slice(0,2),f.slice(2,4)]);$('#pmsg').textContent='تلميح 3: المربع المستهدف مضاء.'}};
+const pStat=()=>$('#pst').innerHTML='<table>'+Object.entries(DB.pz).map(([k,v])=>`<tr><td>${TN(k)}</td><td>${v.ok}/${v.n}</td><td>${(v.ok/v.n*100).toFixed(0)}%</td></tr>`).join('')+'</table>';
+/* ---------- openings ---------- */
+const OP=[['Italian Game','e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4','w','تطوير سريع وضغط على f7، ثم c3 وd4 لانتزاع المركز.'],
+['Ruy Lopez','e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7','w','ضغط على حصان c6 المدافع عن e5 وخطة طويلة المدى في المركز.'],
+['Sicilian Defense','e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6','b','مواجهة غير متماثلة: تبادل بيدق d مقابل بيدق c ولعب على جناح الوزير.'],
+['French Defense','e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7','b','سلسلة بيادق صلبة؛ خطة الأسود ضرب القاعدة d4 بـ c5 وf6.'],
+['Caro-Kann','e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6','b','يُخرج الأسود فيله قبل e6 ويحصل على هيكل بيادق سليم.'],
+["Queen's Gambit",'d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O','w','ضغط على مركز الأسود (d5) وتطوير هادئ يحافظ على المبادرة.'],
+["King's Indian",'d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O','b','يترك الأسود المركز للأبيض ثم يهاجمه بـ e5 أو c5 وهجوم على جناح الملك.'],
+['London System','d4 d5 Nf3 Nf6 Bf4 e6 e3 Bd6 Bg3 O-O','w','هيكل ثابت بنفس الخطة تقريبًا ضد أغلب الردود: Bf4 وe3 وc3.'],
+['Scandinavian','e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6','b','يستعيد الأسود البيدق فورًا مع تطوير مبكر للوزير؛ انتبه لتأخر التطوير.'],
+['English Opening','c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5','w','تحكم في d5 من الجناح وأسلوب مرن يشبه سيسيلي بألوان معكوسة.']];
+let O={i:-1,p:0,tr:0,g:null,sel:null};
+$('#ol').innerHTML=OP.map((o,i)=>`<button data-i="${i}" style="margin:2px">${o[0]}</button>`).join('');
+$('#ol').onclick=e=>{const i=e.target.dataset.i;if(i!=null){O={i:+i,p:0,tr:0,g:new Chess(),sel:null,mv:OP[i][1].split(' ')};oDraw()}};
+function oDraw(msg){if(O.i<0)return;const o=OP[O.i];drawBoard($('#bdO'),O.g.fen(),{flip:o[2]=='b',sel:O.sel,last:lastOf(O.g),click:O.tr?oClick:null});
+$('#oi').innerHTML=`<b>${o[0]}</b> — تلعب بـ${o[2]=='w'?'الأبيض':'الأسود'}<p>${o[3]}</p><p dir="ltr" style="text-align:start">${O.mv.map((m,i)=>(i%2?'':(i/2+1)+'. ')+m).join(' ')}</p><p>${msg||'استخدم ◀ ▶ للتنقل أو «تدرّب» لتلعب أنت النقلات الصحيحة.'}</p>`}
+function oPlay(){const m=O.g.move(O.mv[O.p]);O.p++;m&&snd(m,O.g)}
+function oAuto(){if(O.p<O.mv.length&&O.g.turn()!=OP[O.i][2]){oPlay();oDraw()}}
+$('#o+').onclick=()=>{if(O.i>=0&&O.p<O.mv.length){oPlay();oDraw()}};$('#o-').onclick=()=>{if(O.i>=0&&O.p){O.g.undo();O.p--;oDraw()}};
+$('#ot').onclick=()=>{if(O.i<0)return;O.g=new Chess();O.p=0;O.tr=1;O.sel=null;oDraw('دورك — العب النقلة النظرية الصحيحة.');setTimeout(oAuto,400)};
+function oClick(s){const m=pick(O,s);if(!m){oDraw();return}if(m.san==O.mv[O.p]){O.g.move(m);O.p++;snd(m,O.g);if(O.p>=O.mv.length){oDraw('أكملت الخط بنجاح ✔');SND.ok();O.tr=0;return}oDraw();setTimeout(()=>{oAuto();if(O.p>=O.mv.length){oDraw('أكملت الخط بنجاح ✔');SND.ok();O.tr=0}},450)}else{SND.bad();shake($('#bdO'));O.sel=null;oDraw('ليست النقلة الرئيسية في هذا الخط — جرّب غيرها.')}}
+/* ---------- coach ---------- */
+const NO='لا توجد بيانات بعد — حلّل بعض مبارياتك أولًا.';
+function coach(q){const r=S.rec,p=S.ply,W=weak(),ok=r&&r.ev&&p>0;
+if(/سيئ|لماذا هذه|خاطئ/.test(q))return ok?explain(p):'افتح مباراة محللة وانتقل للنقلة التي تسأل عنها في تبويب التحليل.';
+if(/ماذا كان|يجب أن ألعب|الأفضل/.test(q))return ok?`الأفضل هنا: <b>${san(S.fens[p-1],r.ev[p-1][2]||'')}</b>`:'افتح مباراة محللة وانتقل للنقلة التي تسأل عنها.';
+if(/أكرر|أكثر خطأ|ضعف/.test(q))return W.length?'أكثر أخطائك تكرارًا:<br>'+W.map((w,i)=>`${i+1}. <b>${w[1]}</b> (${w[2]} مرة)`).join('<br>'):NO;
+if(/افتتاح|أخسر/.test(q)){const o={};Object.values(DB.g).filter(r=>r.ev).forEach(r=>{const k=r.me=='w'?0:1,f=r.ls.findIndex((l,i)=>i%2==k&&l>=6),a=o[r.op||'؟']=o[r.op||'؟']||[0,0,[],[]];a[0]++;a[1]+=r.res=='W';a[2].push(r.acc);f>=0&&a[3].push(f/2+1)});
+const L=Object.entries(o).sort((a,b)=>a[1][1]/a[1][0]-b[1][1]/b[1][0]);if(!L.length)return NO;const[n,a]=L[0];return`أضعف نتائجك في <b>${n}</b>: فزت ${a[1]} من ${a[0]}، ودقتك ${avg(a[2]).toFixed(0)}%${a[3].length?`، وأول خطأ يظهر عادةً قرب النقلة ${avg(a[3]).toFixed(0)}`:''}. راجع هذه الافتتاحية في تبويب الافتتاحيات.`}
+if(/2000|أطور|خطة|مستوا?ي/.test(q)){if(!W.length)return NO;return'خطتك المقترحة (مبنية على أخطائك الفعلية):<br>'+W.slice(0,3).map((w,i)=>`${i+1}. <b>${w[1]}</b>: ${TX[w[0]]?TX[w[0]][2]:''} — حل 10 ألغاز يوميًا من تبويب الألغاز (من أخطائي).`).join('<br>')+'<br>4. حلّل كل مباراة تلعبها قبل أن تنساها.<br>5. اختر افتتاحية واحدة لكل لون وأتقن أفكارها بدل حفظ النقلات.<br>6. راقب دقتك الأسبوعية في تبويب الإحصائيات — هدف منطقي: رفعها تدريجيًا بدل القفز.'}
+return'اسألني مثلًا: «لماذا هذه النقلة سيئة؟» أو «ما أكثر خطأ أكرره؟» أو «كيف أصل إلى 2000؟»'}
+const QS=['لماذا هذه النقلة سيئة؟','ماذا كان يجب أن ألعب؟','ما أكثر خطأ أكرره؟','لماذا أخسر في هذه الافتتاحية؟','كيف أصل إلى 2000 Elo؟'];
+$('#chips').innerHTML=QS.map(q=>`<button>${q}</button>`).join('');
+function ask(q){if(!q)return;$('#chat').insertAdjacentHTML('beforeend',`<div class="bub u">${q.replace(/</g,'&lt;')}</div><div class="bub c">${coach(q)}</div>`);$('#chat').scrollTop=1e6;SND.move()}
+$('#chips').onclick=e=>e.target.tagName=='BUTTON'&&ask(e.target.textContent);$('#cs').onclick=()=>{ask($('#cq').value);$('#cq').value=''};$('#cq').onkeydown=e=>e.key=='Enter'&&$('#cs').click();
+ask('مرحبًا');
+/* ---------- nav ---------- */
+const TABS=[['an','التحليل','📊'],['pz','الألغاز','🧩'],['op','الافتتاحيات','📖'],['st','الإحصائيات','📈'],['co','المدرب','🎓']];
+$('#nav').innerHTML=TABS.map(t=>`<button data-v="${t[0]}"><span>${t[2]}</span>${t[1]}</button>`).join('');
+function show(v){$$('section').forEach(s=>s.classList.toggle('on',s.id=='v-'+v));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));if(v=='st')stats();if(v=='pz'){pStat();P||drawBoard($('#bdP'),new Chess().fen(),{})}if(v=='op'&&O.i<0)drawBoard($('#bdO'),new Chess().fen(),{})}
+$('#nav').onclick=e=>{const b=e.target.closest('button');b&&(b.dataset.v!='pz'&&(PT=''),show(b.dataset.v))};
+show('an');drawBoard($('#bdA'),new Chess().fen(),{});
+</script></body></html>
