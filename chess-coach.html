@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مدرّب الشطرنج</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <style>
 :root{--bg:#1a1d23;--p:#23272f;--p2:#2d323c;--t:#eceef2;--m:#8f98a8;--a:#f2b632;--g:#769656;--r:#ff6b6b}
@@ -42,17 +42,218 @@ small,.m{color:var(--m)}#ex p{margin:6px 0}.ok{color:#7bd88f}.no{color:var(--r)}
 .sts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.st{background:var(--p2);border-radius:10px;padding:8px;text-align:center}.st b{display:block;font-size:22px;color:var(--a)}
 table{width:100%;border-collapse:collapse}td,th{padding:4px 6px;border-bottom:1px solid #2b313c;text-align:start}
 .bub{padding:8px 12px;border-radius:12px;margin:6px 0;max-width:92%;animation:in .3s}.u{background:#3a3220;margin-inline-start:auto}.c{background:var(--p2)}#chat{max-height:380px;overflow:auto}
+
+body{font-family:"IBM Plex Sans Arabic",Tajawal,"Segoe UI",Tahoma,sans-serif;background:#080b12}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(600px 420px at 80% 8%,#7c6cff30,transparent),radial-gradient(700px 500px at 8% 92%,#3ddc9726,transparent);animation:dr 20s ease-in-out infinite alternate}@keyframes dr{to{transform:translate3d(-4%,3%,0) scale(1.1)}}
+:root{--a:#3ddc97;--bg:#080b12}
+#sb,.card,.pl,.strip,.rg{background:rgba(20,25,38,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.07)}#sb{border-width:0 0 0 1px}
+button,select,input,textarea{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px}button{border-bottom-width:1px!important}
+button:hover{background:rgba(61,220,151,.1);border-color:#3ddc9766;transform:translateY(-1px)}button:active{transform:none}
+button.on,nav button.on{background:rgba(61,220,151,.13);border-color:#3ddc9788;color:var(--a)}
+.pri{background:linear-gradient(135deg,#3ddc97,#27b8a4)!important;color:#04251b!important;border:0!important;font-weight:700;box-shadow:0 6px 20px #3ddc9733}.pri:hover{box-shadow:0 8px 26px #3ddc9755}
+#ld,#pn,#cs,#an,#pgo,#ba{background:linear-gradient(135deg,#3ddc97,#27b8a4);color:#04251b;border:0;font-weight:700}
+.big{padding:10px 24px;font-size:16px;border-radius:14px}
+.ic{width:20px;height:20px;flex:none;display:block}nav button span{display:flex}.ctl button,.strip button,#flip,#snd,#o-,#o\+{display:flex;align-items:center;justify-content:center;padding:6px 10px}
+.pc{display:block;width:34px;height:34px}.lg .pc{width:36px;height:36px}.av .pc{width:48px;height:48px}
+.board{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:100%;min-width:0;border-radius:10px;box-shadow:0 20px 50px #000a,0 0 0 1px #ffffff12}.bw>.board{flex:1 1 0}
+.sq{min-width:0;min-height:0;overflow:hidden;font-size:0}.sq .pc{position:absolute;inset:4%;width:92%;height:92%;pointer-events:none;filter:drop-shadow(0 2px 2px #0006)}.last .pc{animation:pop .2s}
+.l{background:#e4ead7}.d{background:#6e9b78}.l .cd{color:#6e9b78}.d .cd{color:#e4ead7}.sq:hover{filter:brightness(1.07)}.cd{font-size:12px!important;font-size:clamp(8px,2.2cqw,13px)!important}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:68vh}h1{font-size:clamp(30px,4.6vw,54px);line-height:1.2;margin:0 0 14px;font-weight:700;letter-spacing:-.5px}.hero p{color:var(--m);font-size:18px;max-width:520px;margin:0 0 22px}
+.hbd{padding:14px;border-radius:22px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);box-shadow:0 0 80px #7c6cff22}#bdH .pc{animation:none!important}
+.hs{display:flex;gap:26px;margin-top:28px}.hs div{display:flex;flex-direction:column}.hs b{font-size:28px;color:var(--a);line-height:1.2}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
+.fc{padding:18px;border-radius:18px;background:rgba(20,25,38,.7);border:1px solid rgba(255,255,255,.07);cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .3s,border-color .3s,box-shadow .3s,opacity .7s}.fc:hover{transform:translateY(-5px);border-color:#3ddc9766;box-shadow:0 14px 36px #0007}
+.fi{width:42px;height:42px;border-radius:12px;background:rgba(61,220,151,.12);color:var(--a);display:flex;align-items:center;justify-content:center}.fc b{font-size:17px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.mv.cur{background:rgba(61,220,151,.15);box-shadow:0 0 0 2px var(--a)}.av{background:rgba(61,220,151,.12)}.bub2{background:#eef2f4}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0;gap:24px}.hbd{order:-1}.hs{gap:18px}}
+@media(prefers-reduced-motion:reduce){*,body::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style></head><body>
-<aside id="sb"><div class="lg">♞<b>مدرّب</b></div><nav id="nav"></nav><button id="snd">🔊</button></aside>
+<!-- Chess pieces: Cburnett (CC BY-SA 3.0), via cm-chessboard -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    
+    <desc>Chess pieces and markers for the cm-chessboard (https://shaack.com/projekte/cm-chessboard/).</desc>
+
+    <g id="wk" stroke-linecap="round" stroke-linejoin="round" transform="translate(5.000000, 5.000000)" stroke="#000000"
+       stroke-width="1.5">
+        <line x1="15" y1="4.96764706" x2="15" y2="0" id="Shape"/>
+        <line x1="12.8571429" y1="1.76470588" x2="17.1428571" y2="1.76470588" id="Shape"/>
+        <path d="M17.5714286,7.5 C17.5714286,7.5 16.7142857,5.29411765 15,5.29411765 C13.2857143,5.29411765 12.4285714,7.5 12.4285714,7.5 C11.1428571,10.1470588 15,16.7647059 15,16.7647059 C15,16.7647059 18.8571429,10.1470588 17.5714286,7.5 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M5.57142857,27.3529412 C10.2857143,30.4411765 18.8571429,30.4411765 23.5714286,27.3529412 L23.5714286,21.1764706 C23.5714286,21.1764706 31.2857143,17.2058824 28.7142857,11.9117647 C25.2857143,6.17647059 17.1428571,8.82352941 15,15.4411765 L15,18.5294118 L15,15.4411765 C12,8.82352941 3.85714286,6.17647059 1.28571429,11.9117647 C-1.28571429,17.2058824 5.57142857,20.7352941 5.57142857,20.7352941 L5.57142857,27.3529412 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M5.57142857,21.1764706 C10.2857143,18.5294118 18.8571429,18.5294118 23.5714286,21.1764706" id="Shape"
+              fill-opacity="0" fill="#000000"/>
+        <path d="M5.57142857,24.2647059 C10.2857143,21.6176471 18.8571429,21.6176471 23.5714286,24.2647059" id="Shape"
+              fill-opacity="0" fill="#000000" stroke-linecap="square"/>
+        <path d="M5.57142857,27.3529412 C10.2857143,24.7058824 18.8571429,24.7058824 23.5714286,27.3529412" id="Shape"
+              fill-opacity="0" fill="#000000"/>
+    </g>
+    <g id="wq" stroke-linecap="round" stroke-linejoin="round" transform="translate(4.000000, 5.000000)" stroke="#000000"
+       stroke-width="1.5">
+        <path d="M3.45945946,6.2 C3.45945946,7.17833299 2.68503308,7.97142857 1.72972973,7.97142857 C0.774426379,7.97142857 0,7.17833299 0,6.2 C0,5.22166701 0.774426379,4.42857143 1.72972973,4.42857143 C2.68503308,4.42857143 3.45945946,5.22166701 3.45945946,6.2 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M17.7297297,2.21428571 C17.7297297,3.1926187 16.9553034,3.98571429 16,3.98571429 C15.0446966,3.98571429 14.2702703,3.1926187 14.2702703,2.21428571 C14.2702703,1.23595273 15.0446966,0.442857143 16,0.442857143 C16.9553034,0.442857143 17.7297297,1.23595273 17.7297297,2.21428571 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M32,6.2 C32,7.17833299 31.2255736,7.97142857 30.2702703,7.97142857 C29.3149669,7.97142857 28.5405405,7.17833299 28.5405405,6.2 C28.5405405,5.22166701 29.3149669,4.42857143 30.2702703,4.42857143 C31.2255736,4.42857143 32,5.22166701 32,6.2 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M10.3783784,3.1 C10.3783784,4.07833299 9.603952,4.87142857 8.64864865,4.87142857 C7.6933453,4.87142857 6.91891892,4.07833299 6.91891892,3.1 C6.91891892,2.12166701 7.6933453,1.32857143 8.64864865,1.32857143 C9.603952,1.32857143 10.3783784,2.12166701 10.3783784,3.1 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M25.0810811,3.54285714 C25.0810811,4.52119013 24.3066547,5.31428571 23.3513514,5.31428571 C22.396048,5.31428571 21.6216216,4.52119013 21.6216216,3.54285714 C21.6216216,2.56452416 22.396048,1.77142857 23.3513514,1.77142857 C24.3066547,1.77142857 25.0810811,2.56452416 25.0810811,3.54285714 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M4.32432432,18.6 C11.6756757,17.2714286 22.4864865,17.2714286 27.6756757,18.6 L29.4054054,7.97142857 L23.3513514,17.7142857 L23.3513514,5.31428571 L18.5945946,17.2714286 L16,3.98571429 L13.4054054,17.2714286 L8.64864865,4.87142857 L8.64864865,17.7142857 L2.59459459,7.97142857 L4.32432432,18.6 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M4.32432432,18.6 C4.32432432,20.3714286 5.62162162,20.3714286 6.48648649,22.1428571 C7.35135135,23.4714286 7.35135135,23.0285714 6.91891892,25.2428571 C5.62162162,26.1285714 5.62162162,27.4571429 5.62162162,27.4571429 C4.32432432,28.7857143 6.05405405,29.6714286 6.05405405,29.6714286 C11.6756757,30.5571429 20.3243243,30.5571429 25.9459459,29.6714286 C25.9459459,29.6714286 27.2432432,28.7857143 25.9459459,27.4571429 C25.9459459,27.4571429 26.3783784,26.1285714 25.0810811,25.2428571 C24.6486486,23.0285714 24.6486486,23.4714286 25.5135135,22.1428571 C26.3783784,20.3714286 27.6756757,20.3714286 27.6756757,18.6 C20.3243243,17.2714286 11.6756757,17.2714286 4.32432432,18.6 Z"
+              id="Shape" fill="#FFFFFF"/>
+        <path d="M6.48648649,22.1428571 C9.51351351,21.2571429 22.4864865,21.2571429 25.5135135,22.1428571" id="Shape"/>
+        <path d="M6.91891892,25.2428571 C12.1081081,24.3571429 19.8918919,24.3571429 25.0810811,25.2428571" id="Shape"/>
+    </g>
+    <g id="wb" stroke-linecap="round" stroke-linejoin="round" transform="translate(6.000000, 5.000000)" stroke="#000000"
+       stroke-width="1.5">
+        <g id="Group" fill="#FFFFFF">
+            <path d="M2.54545455,27.3529412 C5.42181818,26.4970588 11.1236364,27.7323529 14,25.5882353 C16.8763636,27.7323529 22.5781818,26.4970588 25.4545455,27.3529412 C25.4545455,27.3529412 26.8545455,27.8294118 28,29.1176471 C27.4230303,29.9735294 26.6,29.9911765 25.4545455,29.5588235 C22.5781818,28.7029412 16.8763636,29.9647059 14,28.6764706 C11.1236364,29.9647059 5.42181818,28.7029412 2.54545455,29.5588235 C1.39660606,29.9911765 0.574424242,29.9735294 0,29.1176471 C1.14884848,27.4058824 2.54545455,27.3529412 2.54545455,27.3529412 Z"
+                  id="Shape"/>
+            <path d="M7.63636364,23.8235294 C9.75757576,26.0294118 18.2424242,26.0294118 20.3636364,23.8235294 C20.7878788,22.5 20.3636364,22.0588235 20.3636364,22.0588235 C20.3636364,19.8529412 18.2424242,18.5294118 18.2424242,18.5294118 C22.9090909,17.2058824 23.3333333,8.38235294 14,4.85294118 C4.66666667,8.38235294 5.09090909,17.2058824 9.75757576,18.5294118 C9.75757576,18.5294118 7.63636364,19.8529412 7.63636364,22.0588235 C7.63636364,22.0588235 7.21212121,22.5 7.63636364,23.8235294 Z"
+                  id="Shape"/>
+            <path d="M16.1212121,2.64705882 C16.1212121,3.86533401 15.1715131,4.85294118 14,4.85294118 C12.8284869,4.85294118 11.8787879,3.86533401 11.8787879,2.64705882 C11.8787879,1.42878364 12.8284869,0.441176471 14,0.441176471 C15.1715131,0.441176471 16.1212121,1.42878364 16.1212121,2.64705882 Z"
+                  id="Shape"/>
+        </g>
+        <path d="M9.75757576,18.5294118 L18.2424242,18.5294118 M7.63636364,22.0588235 L20.3636364,22.0588235 M14,9.26470588 L14,13.6764706 M11.8787879,11.4705882 L16.1212121,11.4705882"
+              id="Shape"/>
+    </g>
+    <g id="wn" stroke-linecap="round" stroke-linejoin="round" transform="translate(6.000000, 6.000000)"
+       stroke="#000000">
+        <path d="M13.5757576,2.625 C22.4848485,3.5 27.5757576,9.625 27.1515152,28 L7.63636364,28 C7.63636364,20.125 16.1212121,22.3125 14.4242424,9.625"
+              id="Shape" stroke-width="1.5" fill="#FFFFFF"/>
+        <path d="M15.2727273,9.625 C15.5951515,12.17125 10.5636364,16.07375 8.48484848,17.5 C5.93939394,19.25 6.09212121,21.2975 4.24242424,21 C3.35830303,20.1775 5.43878788,18.34 4.24242424,18.375 C3.39393939,18.375 4.40363636,19.45125 3.39393939,20.125 C2.54545455,20.125 -0.00254545455,21 -1.90580876e-06,16.625 C-1.90580876e-06,14.875 5.09090909,6.125 5.09090909,6.125 C5.09090909,6.125 6.69454545,4.4625 6.78787879,3.0625 C6.16848485,2.19275 6.36363636,1.3125 6.36363636,0.4375 C7.21212121,-0.4375 8.90909091,2.625 8.90909091,2.625 L10.6060606,2.625 C10.6060606,2.625 11.2678788,0.882 12.7272727,0 C13.5757576,0 13.5757576,2.625 13.5757576,2.625"
+              id="Shape" stroke-width="1.5" fill="#FFFFFF"/>
+        <path d="M2.96969697,16.1875 C2.96969697,16.4291246 2.77975717,16.625 2.54545455,16.625 C2.31115192,16.625 2.12121212,16.4291246 2.12121212,16.1875 C2.12121212,15.9458754 2.31115192,15.75 2.54545455,15.75 C2.77975717,15.75 2.96969697,15.9458754 2.96969697,16.1875 Z"
+              id="Shape" stroke-width="1.5" fill="#000000"/>
+        <path d="M7.6363543,7.4375 C7.6363543,8.16235779 7.44641868,8.74997112 7.21212121,8.74997112 C6.97782375,8.74997112 6.78788812,8.16235779 6.78788812,7.4375 C6.78788812,6.71264221 6.97782375,6.12502888 7.21212121,6.12502888 C7.44641868,6.12502888 7.6363543,6.71264221 7.6363543,7.4375 L7.6363543,7.4375 Z"
+              id="Shape" stroke-width="1.499967" fill="#000000"
+              transform="translate(7.212121, 7.437500) rotate(30.000728) translate(-7.212121, -7.437500) "/>
+    </g>
+    <g id="wr" stroke-linecap="round" stroke-linejoin="round" transform="translate(9.000000, 8.000000)" stroke="#000000"
+       stroke-width="1.5">
+        <polygon id="Shape" fill="#FFFFFF" points="0 26 22 26 22 23.4 0 23.4"/>
+        <polygon id="Shape" fill="#FFFFFF"
+                 points="2.44444444 23.4 2.44444444 19.9333333 19.5555556 19.9333333 19.5555556 23.4"/>
+        <polyline id="Shape" fill="#FFFFFF"
+                  points="1.62962963 4.33333333 1.62962963 0 4.88888889 0 4.88888889 1.73333333 8.96296296 1.73333333 8.96296296 0 13.037037 0 13.037037 1.73333333 17.1111111 1.73333333 17.1111111 0 20.3703704 0 20.3703704 4.33333333"/>
+        <polyline id="Shape" fill="#FFFFFF"
+                  points="20.3703704 4.33333333 17.9259259 6.93333333 4.07407407 6.93333333 1.62962963 4.33333333"/>
+        <polyline id="Shape" fill="#FFFFFF"
+                  points="17.9259259 6.93333333 17.9259259 17.7666667 4.07407407 17.7666667 4.07407407 6.93333333"/>
+        <polyline id="Shape" fill="#FFFFFF"
+                  points="17.9259259 17.7666667 19.1481481 19.9333333 2.85185185 19.9333333 4.07407407 17.7666667"/>
+        <line x1="1.62962963" y1="4.33333333" x2="20.3703704" y2="4.33333333" id="Shape"/>
+    </g>
+    <g id="wp" transform="translate(10.000000, 9.000000)" fill="#FFFFFF" stroke="#000000" stroke-linecap="round"
+       stroke-width="1.5">
+        <path d="M10,0 C8.15833333,0 6.66666667,1.50129032 6.66666667,3.35483871 C6.66666667,4.10129032 6.90833333,4.78903226 7.31666667,5.35096774 C5.69166667,6.29032258 4.58333333,8.04322581 4.58333333,10.0645161 C4.58333333,11.7670968 5.36666667,13.2851613 6.59166667,14.2832258 C4.09166667,15.1722581 0.416666667,18.9380645 0.416666667,25.5806452 L19.5833333,25.5806452 C19.5833333,18.9380645 15.9083333,15.1722581 13.4083333,14.2832258 C14.6333333,13.2851613 15.4166667,11.7670968 15.4166667,10.0645161 C15.4166667,8.04322581 14.3083333,6.29032258 12.6833333,5.35096774 C13.0916667,4.78903226 13.3333333,4.10129032 13.3333333,3.35483871 C13.3333333,1.50129032 11.8416667,0 10,0 Z"
+              id="Shape"/>
+    </g>
+    <g id="bk" stroke-linecap="round" stroke-linejoin="round" transform="translate(5.000000, 5.000000)"
+       stroke-width="1.5">
+        <line x1="15" y1="4.96764706" x2="15" y2="0" id="Shape" stroke="#000000"/>
+        <path d="M15,16.7647059 C15,16.7647059 18.8571429,10.1470588 17.5714286,7.5 C17.5714286,7.5 16.7142857,5.29411765 15,5.29411765 C13.2857143,5.29411765 12.4285714,7.5 12.4285714,7.5 C11.1428571,10.1470588 15,16.7647059 15,16.7647059"
+              id="Shape" stroke="#000000" fill="#000000"/>
+        <path d="M5.57142857,27.3529412 C10.2857143,30.4411765 18.8571429,30.4411765 23.5714286,27.3529412 L23.5714286,21.1764706 C23.5714286,21.1764706 31.2857143,17.2058824 28.7142857,11.9117647 C25.2857143,6.17647059 17.1428571,8.82352941 15,15.4411765 L15,18.5294118 L15,15.4411765 C12,8.82352941 3.85714286,6.17647059 1.28571429,11.9117647 C-1.28571429,17.2058824 5.57142857,20.7352941 5.57142857,20.7352941 L5.57142857,27.3529412 Z"
+              id="Shape" stroke="#000000" fill="#000000"/>
+        <line x1="12.8571429" y1="1.76470588" x2="17.1428571" y2="1.76470588" id="Shape" stroke="#000000"/>
+        <path d="M23.1428571,20.7352941 C23.1428571,20.7352941 30.4285714,17.2058824 28.3114286,12.2205882 C24.9857143,7.05882353 17.1428571,10.5882353 15,16.3235294 L15.0085714,18.1764706 L15,16.3235294 C12.8571429,10.5882353 4.20514286,7.05882353 1.71171429,12.2205882 C-0.428571429,17.2058824 5.87142857,20.1617647 5.87142857,20.1617647"
+              id="Shape" stroke="#FFFFFF"/>
+        <path d="M5.57142857,21.1764706 C10.2857143,18.5294118 18.8571429,18.5294118 23.5714286,21.1764706 M5.57142857,24.2647059 C10.2857143,21.6176471 18.8571429,21.6176471 23.5714286,24.2647059 M5.57142857,27.3529412 C10.2857143,24.7058824 18.8571429,24.7058824 23.5714286,27.3529412"
+              id="Shape" stroke="#FFFFFF"/>
+    </g>
+    <g id="bq" stroke-linecap="round" stroke-linejoin="round" transform="translate(3.000000, 4.000000)">
+        <g id="Group" fill="#000000">
+            <ellipse id="Oval" cx="2.61538462" cy="6.22222222" rx="2.3974359" ry="2.44444444"/>
+            <ellipse id="Oval" cx="9.58974359" cy="3.55555556" rx="2.3974359" ry="2.44444444"/>
+            <ellipse id="Oval" cx="17" cy="2.66666667" rx="2.3974359" ry="2.44444444"/>
+            <ellipse id="Oval" cx="24.4102564" cy="3.55555556" rx="2.3974359" ry="2.44444444"/>
+            <ellipse id="Oval" cx="31.3846154" cy="6.22222222" rx="2.3974359" ry="2.44444444"/>
+        </g>
+        <path d="M5.23076923,18.6666667 C12.6410256,17.3333333 23.5384615,17.3333333 28.7692308,18.6666667 L30.9487179,7.55555556 L24.4102564,17.7777778 L24.1487179,5.24444444 L19.6153846,17.3333333 L17,4.44444444 L14.3846154,17.3333333 L9.85128205,5.24444444 L9.58974359,17.7777778 L3.05128205,7.55555556 L5.23076923,18.6666667 Z"
+              id="crown" stroke="#000000" stroke-width="1.5" fill="#000000"/>
+        <path d="M5.23076923,18.6666667 C5.23076923,20.4444444 6.53846154,20.4444444 7.41025641,22.2222222 C8.28205128,23.5555556 8.28205128,23.1111111 7.84615385,25.3333333 C6.53846154,26.2222222 6.53846154,27.5555556 6.53846154,27.5555556 C5.23076923,28.8888889 6.97435897,29.7777778 6.97435897,29.7777778 C12.6410256,30.6666667 21.3589744,30.6666667 27.025641,29.7777778 C27.025641,29.7777778 28.3333333,28.8888889 27.025641,27.5555556 C27.025641,27.5555556 27.4615385,26.2222222 26.1538462,25.3333333 C25.7179487,23.1111111 25.7179487,23.5555556 26.5897436,22.2222222 C27.4615385,20.4444444 28.7692308,20.4444444 28.7692308,18.6666667 C21.3589744,17.3333333 12.6410256,17.3333333 5.23076923,18.6666667 Z"
+              id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"/>
+        <path d="M6.97435897,29.7777778 C13.4672777,32.080866 20.5327223,32.080866 27.025641,29.7777778" id="Shape"
+              stroke="#000000" stroke-width="1.5"/>
+        <path d="M6.97435897,21.3333333 C13.4672777,19.0302452 20.5327223,19.0302452 27.025641,21.3333333" id="Shape"
+              stroke="#FFFFFF" stroke-width="1.5"/>
+        <line x1="8.28205128" y1="23.5555556" x2="25.7179487" y2="23.5555556" id="Shape" stroke="#FFFFFF"
+              stroke-width="1.5"/>
+        <path d="M7.41025641,26.2222222 C13.6372326,28.3241535 20.3627674,28.3241535 26.5897436,26.2222222" id="Shape"
+              stroke="#FFFFFF" stroke-width="1.5"/>
+        <path d="M6.53846154,28.8888889 C13.2948481,31.4031829 20.7051519,31.4031829 27.4615385,28.8888889" id="Shape"
+              stroke="#FFFFFF" stroke-width="1.5"/>
+    </g>
+    <g id="bb" stroke-linecap="round" stroke-linejoin="round" transform="translate(6.000000, 5.000000)"
+       stroke-width="1.5">
+        <g id="Group" fill="#000000" stroke="#000000">
+            <path d="M2.54545455,27.3529412 C5.42181818,26.4970588 11.1236364,27.7323529 14,25.5882353 C16.8763636,27.7323529 22.5781818,26.4970588 25.4545455,27.3529412 C25.4545455,27.3529412 26.8545455,27.8294118 28,29.1176471 C27.4230303,29.9735294 26.6,29.9911765 25.4545455,29.5588235 C22.5781818,28.7029412 16.8763636,29.9647059 14,28.6764706 C11.1236364,29.9647059 5.42181818,28.7029412 2.54545455,29.5588235 C1.39660606,29.9911765 0.574424242,29.9735294 0,29.1176471 C1.14884848,27.4058824 2.54545455,27.3529412 2.54545455,27.3529412 Z"
+                  id="Shape"/>
+            <path d="M7.63636364,23.8235294 C9.75757576,26.0294118 18.2424242,26.0294118 20.3636364,23.8235294 C20.7878788,22.5 20.3636364,22.0588235 20.3636364,22.0588235 C20.3636364,19.8529412 18.2424242,18.5294118 18.2424242,18.5294118 C22.9090909,17.2058824 23.3333333,8.38235294 14,4.85294118 C4.66666667,8.38235294 5.09090909,17.2058824 9.75757576,18.5294118 C9.75757576,18.5294118 7.63636364,19.8529412 7.63636364,22.0588235 C7.63636364,22.0588235 7.21212121,22.5 7.63636364,23.8235294 Z"
+                  id="Shape"/>
+            <path d="M16.1212121,2.64705882 C16.1212121,3.86533401 15.1715131,4.85294118 14,4.85294118 C12.8284869,4.85294118 11.8787879,3.86533401 11.8787879,2.64705882 C11.8787879,1.42878364 12.8284869,0.441176471 14,0.441176471 C15.1715131,0.441176471 16.1212121,1.42878364 16.1212121,2.64705882 Z"
+                  id="Shape"/>
+        </g>
+        <path d="M9.75757576,18.5294118 L18.2424242,18.5294118 M7.63636364,22.0588235 L20.3636364,22.0588235 M14,9.26470588 L14,13.6764706 M11.8787879,11.4705882 L16.1212121,11.4705882"
+              id="Shape" stroke="#FFFFFF"/>
+    </g>
+    <g id="bn" stroke-linecap="round" stroke-linejoin="round" transform="translate(6.000000, 6.000000)">
+        <path d="M13.5757576,2.63636364 C22.4848485,3.51515152 27.5757576,9.66666667 27.1515152,28.1212121 L7.63636364,28.1212121 C7.63636364,20.2121212 16.1212121,22.4090909 14.4242424,9.66666667"
+              id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"/>
+        <path d="M15.2727273,9.66666667 C15.5951515,12.2239394 10.5636364,16.1433333 8.48484848,17.5757576 C5.93939394,19.3333333 6.09212121,21.389697 4.24242424,21.0909091 C3.35830303,20.2648485 5.43878788,18.4193939 4.24242424,18.4545455 C3.39393939,18.4545455 4.40363636,19.5354545 3.39393939,20.2121212 C2.54545455,20.2121212 -0.00254545455,21.0909091 -1.90580876e-06,16.6969697 C-1.90580876e-06,14.9393939 5.09090909,6.15151515 5.09090909,6.15151515 C5.09090909,6.15151515 6.69454545,4.48181818 6.78787879,3.07575758 C6.16848485,2.20224242 6.36363636,1.31818182 6.36363636,0.439393939 C7.21212121,-0.439393939 8.90909091,2.63636364 8.90909091,2.63636364 L10.6060606,2.63636364 C10.6060606,2.63636364 11.2678788,0.885818182 12.7272727,0 C13.5757576,0 13.5757576,2.63636364 13.5757576,2.63636364"
+              id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"/>
+        <path d="M2.96969697,16.2575758 C2.96969697,16.5002463 2.77975717,16.6969697 2.54545455,16.6969697 C2.31115192,16.6969697 2.12121212,16.5002463 2.12121212,16.2575758 C2.12121212,16.0149052 2.31115192,15.8181818 2.54545455,15.8181818 C2.77975717,15.8181818 2.96969697,16.0149052 2.96969697,16.2575758 Z"
+              id="Shape" stroke="#FFFFFF" stroke-width="1.5" fill="#FFFFFF"/>
+        <path d="M7.6363543,7.46969697 C7.6363543,8.19769267 7.44641868,8.78784979 7.21212121,8.78784979 C6.97782375,8.78784979 6.78788812,8.19769267 6.78788812,7.46969697 C6.78788812,6.74170127 6.97782375,6.15154415 7.21212121,6.15154415 C7.44641868,6.15154415 7.6363543,6.74170127 7.6363543,7.46969697 L7.6363543,7.46969697 Z"
+              id="Shape" stroke="#FFFFFF" stroke-width="1.499967" fill="#FFFFFF"
+              transform="translate(7.212121, 7.469697) rotate(30.000728) translate(-7.212121, -7.469697) "/>
+        <path d="M15.7393939,2.98787879 L15.3575758,4.26212121 L15.7818182,4.39393939 C18.4545455,5.27272727 20.5757576,6.58212121 22.4848485,10.3257576 C24.3939394,14.0693939 25.2424242,19.3860606 24.8181818,28.1212121 L24.7757576,28.5606061 L26.6848485,28.5606061 L26.7272727,28.1212121 C27.1515152,19.2806061 25.9806061,13.3136364 23.969697,9.36787879 C21.9587879,5.42212121 19.0569697,3.53272727 16.1721212,3.07575758 L15.7393939,2.98787879 Z"
+              id="Shape" fill="#FFFFFF"/>
+    </g>
+    <g id="br" stroke-linecap="round" stroke-linejoin="round" transform="translate(9.000000, 8.000000)">
+        <polygon id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000" points="0 26 22 26 22 23.4 0 23.4"/>
+        <polygon id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"
+                 points="2.85185185 19.9333333 4.07407407 17.7666667 17.9259259 17.7666667 19.1481481 19.9333333"/>
+        <polygon id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"
+                 points="2.44444444 23.4 2.44444444 19.9333333 19.5555556 19.9333333 19.5555556 23.4"/>
+        <polygon id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"
+                 points="4.07407407 17.7666667 4.07407407 6.5 17.9259259 6.5 17.9259259 17.7666667"/>
+        <polygon id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"
+                 points="4.07407407 6.5 1.62962963 4.33333333 20.3703704 4.33333333 17.9259259 6.5"/>
+        <polygon id="Shape" stroke="#000000" stroke-width="1.5" fill="#000000"
+                 points="1.62962963 4.33333333 1.62962963 0 4.88888889 0 4.88888889 1.73333333 8.96296296 1.73333333 8.96296296 0 13.037037 0 13.037037 1.73333333 17.1111111 1.73333333 17.1111111 0 20.3703704 0 20.3703704 4.33333333"/>
+        <polyline id="Shape" stroke="#FFFFFF"
+                  points="2.44444444 22.9666667 19.5555556 22.9666667 19.5555556 22.9666667"/>
+        <line x1="3.25925926" y1="19.5" x2="18.7407407" y2="19.5" id="Shape" stroke="#FFFFFF"/>
+        <line x1="4.07407407" y1="17.7666667" x2="17.9259259" y2="17.7666667" id="Shape" stroke="#FFFFFF"/>
+        <line x1="4.07407407" y1="6.5" x2="17.9259259" y2="6.5" id="Shape" stroke="#FFFFFF"/>
+        <line x1="1.62962963" y1="4.33333333" x2="20.3703704" y2="4.33333333" id="Shape" stroke="#FFFFFF"/>
+    </g>
+    <g id="bp" transform="translate(10.000000, 8.000000)" fill="#000000" stroke="#000000" stroke-linecap="round"
+       stroke-width="1.5">
+        <path d="M10,0 C8.15833333,0 6.66666667,1.50129032 6.66666667,3.35483871 C6.66666667,4.10129032 6.90833333,4.78903226 7.31666667,5.35096774 C5.69166667,6.29032258 4.58333333,8.04322581 4.58333333,10.0645161 C4.58333333,11.7670968 5.36666667,13.2851613 6.59166667,14.2832258 C4.09166667,15.1722581 0.416666667,18.9380645 0.416666667,25.5806452 L19.5833333,25.5806452 C19.5833333,18.9380645 15.9083333,15.1722581 13.4083333,14.2832258 C14.6333333,13.2851613 15.4166667,11.7670968 15.4166667,10.0645161 C15.4166667,8.04322581 14.3083333,6.29032258 12.6833333,5.35096774 C13.0916667,4.78903226 13.3333333,4.10129032 13.3333333,3.35483871 C13.3333333,1.50129032 11.8416667,0 10,0 Z"
+              id="Shape"/>
+    </g>
+</svg>
+<aside id="sb"><div class="lg"><svg class="pc" viewBox="0 0 40 40"><use href="#wn"/></svg><b>مدرّب</b></div><nav id="nav"></nav><button id="snd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6"/></svg></button></aside>
 <main>
-<section id="v-an" class="on"><div class="an"><div>
+<section id="v-hm" class="on"><div class="hero"><div class="rv"><h1>درّب عقلك الشطرنجي بدقّة المحرّك</h1>
+<p>حلّل مبارياتك بـ Stockfish، اكتشف التكتيكات التي فاتتك، وحوّل أخطاءك إلى تدريبات تقودك نحو 2000 Elo.</p>
+<div class="row"><button class="pri big" data-go="an" data-tab="g">حلّل مباراة</button><button class="big" data-go="pz">ابدأ لغزًا</button></div><div class="hs" id="hs"></div></div>
+<div class="hbd rv"><div id="bdH" class="board"></div></div></div><div class="fg" id="fg"></div></section>
+<section id="v-an"><div class="an"><div>
 <div class="pl" id="pt"></div>
 <div class="bw"><div id="eb"><div id="ebf"></div></div><div id="bdA" class="board"></div></div>
 <div class="pl" id="pbm" style="margin-top:6px"></div>
-<div class="strip"><button data-n="-">‹</button><div id="ml"></div><button data-n="+">›</button></div>
-<div class="ctl"><button data-n="s">⏮</button><span id="ebt"></span><button data-n="e">⏭</button><button id="flip">⇅</button></div></div>
-<div><div class="tabs"><button data-rt="r" class="on">📊 التقرير</button><button data-rt="g">📥 المباريات</button></div>
-<div id="rp-r"><div class="coach"><div class="av">♞</div><div class="bub2"><div id="hdr"></div><div class="pb"><i id="pbf"></i></div><div id="ex"><span class="m">افتح مباراة من تبويب «المباريات».</span></div></div></div>
+<div class="strip"><button data-n="-"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-8 7 8 7"/></svg></button><div id="ml"></div><button data-n="+"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l8 7-8 7"/></svg></button></div>
+<div class="ctl"><button data-n="s"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg></button><span id="ebt"></span><button data-n="e"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5v14M5 5l9 7-9 7z"/></svg></button><button id="flip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v14M3 14l4 4 4-4M17 20V6M13 10l4-4 4 4"/></svg></button></div></div>
+<div><div class="tabs"><button data-rt="r" class="on">التقرير</button><button data-rt="g">المباريات</button></div>
+<div id="rp-r"><div class="coach"><div class="av"><svg class="pc" viewBox="0 0 40 40"><use href="#wn"/></svg></div><div class="bub2"><div id="hdr"></div><div class="pb"><i id="pbf"></i></div><div id="ex"><span class="m">افتح مباراة من تبويب «المباريات».</span></div></div></div>
 <svg id="gr" viewBox="0 0 300 60"></svg><div id="rep"></div></div>
 <div id="rp-g" hidden><div class="card"><div class="row"><input id="un" placeholder="اسم مستخدم Chess.com"><button id="ld">جلب المباريات</button><button id="pgnb">PGN</button></div>
 <textarea id="pgn" hidden placeholder="الصق ملف PGN هنا"></textarea><div class="row" id="pgr" hidden><button id="pgo">افتح PGN</button></div>
@@ -69,7 +270,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:4px 6px;border-bottom:1p
 <div class="card"><b>نسبة نجاحك حسب النوع</b><div id="pst"></div></div></div></div></section>
 
 <section id="v-op"><div class="grid"><div><div id="bdO" class="board"></div>
-<div class="ctl"><button id="o-">◀</button><button id="o+">▶</button><button id="ot">تدرّب</button></div></div>
+<div class="ctl"><button id="o-"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-8 7 8 7"/></svg></button><button id="o+"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l8 7-8 7"/></svg></button><button id="ot">تدرّب</button></div></div>
 <div><div class="card" id="ol"></div><div class="card" id="oi">اختر افتتاحية.</div></div></div></section>
 
 <section id="v-st"><div id="st"></div></section>
@@ -82,10 +283,10 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const V={P:1,N:3,B:3,R:5,Q:9,K:99},G={P:'♟',N:'♞',B:'♝',R:'♜',Q:'♛',K:'♚'};
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,wp=c=>50+50*(2/(1+Math.exp(-.00368208*c))-1);
 const DB=JSON.parse(localStorage.getItem('cc')||'{"g":{},"pz":{},"fail":{}}'),sv=()=>{try{localStorage.setItem('cc',JSON.stringify(DB))}catch(e){}};
-let AC,mute=false,busy=0,CC=[],S={rec:null,ply:0,fens:[],flip:false};
+const IC={"hm": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 11l9-8 9 8\"/><path d=\"M5 10v10h14V10\"/></svg>", "an": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/></svg>", "pz": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/></svg>", "op": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h6a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6a3 3 0 00-3 3v13a2 2 0 012-2h7z\"/></svg>", "st": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M15 7h6v6\"/></svg>", "co": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a8 8 0 01-11.8 7L3 21l2-5.5A8 8 0 1121 12z\"/></svg>", "on": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9v6h4l5 4V5L8 9z\"/><path d=\"M16 9a4 4 0 010 6\"/></svg>", "off": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9v6h4l5 4V5L8 9z\"/><path d=\"M17 9l5 6M22 9l-5 6\"/></svg>", "first": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 5v14M19 5l-9 7 9 7z\"/></svg>", "prev": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 5l-8 7 8 7\"/></svg>", "next": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 5l8 7-8 7\"/></svg>", "last": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18 5v14M5 5l9 7-9 7z\"/></svg>", "flip": "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 4v14M3 14l4 4 4-4M17 20V6M13 10l4-4 4 4\"/></svg>"};let AC,mute=false,busy=0,CC=[],S={rec:null,ply:0,fens:[],flip:false};
 function tone(f,d,t='sine',v=.07,dl=0){if(mute)return;AC=AC||new(window.AudioContext||webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+dl;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d)}
 const SND={move:()=>tone(330,.07,'triangle'),cap:()=>{tone(190,.12,'square',.04);tone(120,.15,'triangle')},chk:()=>tone(680,.15,'square',.035),ok:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,'sine',.06,i*.09)),bad:()=>[330,262,196].forEach((f,i)=>tone(f,.2,'sawtooth',.035,i*.1))};
-$('#snd').onclick=e=>{mute=!mute;e.target.textContent=mute?'🔇':'🔊'};
+$('#snd').onclick=()=>{mute=!mute;$('#snd').innerHTML=mute?IC.off:IC.on};
 const CLS=[['ممتازة','#5eead4'],['جيدة','#7bd88f'],['دقيقة','#a8d48a'],['خطأ بسيط','#f5c451'],['خطأ','#f59e51'],['خطأ فادح','#ff7a5a'],['بلندر','#ff4d4d']];
 const cI=(l,b)=>b||l<=1?0:l<3?1:l<6?2:l<10?3:l<20?4:l<30?5:6;
 const TX={fork:['شوكة / هجوم مزدوج','كانت لديك نقلة تهاجم قطعتين معًا فيخسر الخصم إحداهما.','قبل كل نقلة اسأل: أي نقلة تهاجم قطعتين في وقت واحد؟ ابدأ بالحصان والوزير.'],
@@ -107,7 +308,7 @@ const san=(f,u)=>{try{const m=new Chess(f).move({from:u.slice(0,2),to:u.slice(2,
 const cnt=f=>(f.split(' ')[0].match(/[a-zA-Z]/g)||[]).length,lastOf=g=>{const h=g.history({verbose:true}),m=h[h.length-1];return m?[m.from,m.to]:[]};
 function drawBoard(el,fen,o={}){const b=fen.split(' ')[0].split('/').map(r=>{const a=[];for(const c of r)isNaN(c)?a.push(c):a.push(...Array(+c).fill(''));return a});let h='';
 for(let i=0;i<64;i++){const r=o.flip?7-(i>>3):i>>3,c=o.flip?7-(i&7):i&7,sq='abcdefgh'[c]+(8-r),p=b[r][c];
-h+=`<div class="sq ${(r+c)%2?'d':'l'}${(o.last||[]).includes(sq)?' last':''}${o.sel==sq?' sel':''}${(o.hl||[]).includes(sq)?' hl':''}" data-s="${sq}">${c==(o.flip?7:0)?`<b class="cd" style="top:2px;left:3px">${8-r}</b>`:''}${r==(o.flip?0:7)?`<b class="cd" style="bottom:1px;right:3px">${'abcdefgh'[c]}</b>`:''}${p?`<i class="${p<'a'?'w':'b'}">${G[p.toUpperCase()]}\uFE0E</i>`:''}</div>`}
+h+=`<div class="sq ${(r+c)%2?'d':'l'}${(o.last||[]).includes(sq)?' last':''}${o.sel==sq?' sel':''}${(o.hl||[]).includes(sq)?' hl':''}" data-s="${sq}">${c==(o.flip?7:0)?`<b class="cd" style="top:2px;left:3px">${8-r}</b>`:''}${r==(o.flip?0:7)?`<b class="cd" style="bottom:1px;right:3px">${'abcdefgh'[c]}</b>`:''}${p?`<svg class="pc" viewBox="0 0 40 40"><use href="#${p<'a'?'w':'b'}${p.toLowerCase()}"/></svg>`:''}</div>`}
 el.innerHTML=h;el.onclick=o.click?e=>{const s=e.target.closest('.sq');s&&o.click(s.dataset.s)}:null}
 function pick(st,s){const g=st.g;if(st.sel){const m=g.moves({verbose:true}).find(x=>x.from==st.sel&&x.to==s&&(!x.promotion||x.promotion=='q'));if(m){st.sel=null;return m}}const pc=g.get(s);st.sel=pc&&pc.color==g.turn()?s:null}
 const snd=(m,g)=>g.in_check()?SND.chk():m.captured?SND.cap():SND.move();
@@ -147,7 +348,7 @@ function explain(p){const r=S.rec;if(p<1)return'<span class="m">اختر نقل�
 const i=p-1,c=CLS[r.cl[i]],e=r.ev[i],f=r.ev[i+1],l=r.ls[i];
 let h=`<b style="color:${c[1]}">${r.moves[i]} — ${c[0]}</b> <small>(${fm(e)} ← ${fm(f)})</small>`;
 if(l>=6){h+=`<p>الأفضل: <b>${san(S.fens[i],e[2]||'')}</b> — نقلتك خسّرتك نحو ${l.toFixed(0)}% من فرص الفوز.</p>`;
-r.tg[i].forEach(t=>{const x=TX[t];if(x)h+=`<p>🎯 <b>${x[0]}</b>: ${x[1]}${t=='missedMate'&&e[1]?` (مات في ${Math.abs(e[1])})`:''}<br>💡 لماذا فاتك وكيف تتعرف عليه: ${x[2]}</p>`});
+r.tg[i].forEach(t=>{const x=TX[t];if(x)h+=`<p><b>${x[0]}</b>: ${x[1]}${t=='missedMate'&&e[1]?` (مات في ${Math.abs(e[1])})`:''}<br>لماذا فاتك وكيف تتعرف عليه: ${x[2]}</p>`});
 if(f[2])h+=`<p>أفضل رد للخصم بعد نقلتك: <b>${san(S.fens[i+1],f[2])}</b></p>`}else h+='<p class="m">نقلة سليمة.</p>';return h}
 /* ---------- game view ---------- */
 function open(r){S.rec=r;S.fens=build(r);S.flip=r.me=='b';
@@ -197,7 +398,7 @@ const wn=Math.floor(r.t/6048e5);(wk[wn]=wk[wn]||[]).push(r.acc)});
 const W=weak(),tot=R.length,pz=Object.entries(DB.pz);
 el.innerHTML=`<div class="card"><div class="sts"><div class="st"><b>${R[R.length-1].rr||'—'}</b>تصنيفك الحالي</div><div class="st"><b>${tot}</b>مباريات محللة</div><div class="st"><b>${avg(R.map(r=>r.acc)).toFixed(0)}%</b>متوسط الدقة</div><div class="st"><b>${c[0]}</b>بلندرات</div><div class="st"><b>${c[1]}</b>أخطاء</div><div class="st"><b>${c[2]}</b>غير دقيقة</div><div class="st"><b>${avg(ls).toFixed(1)}%</b>متوسط خسارة النقلة</div></div></div>
 <div class="grid" style="grid-template-columns:1fr 1fr"><div class="card"><b>تطور Elo</b>${line(R.map(r=>r.rr).filter(Boolean))}</div><div class="card"><b>النتائج</b><p>فوز ${w.W} · تعادل ${w.D} · خسارة ${w.L} (نسبة الفوز ${(w.W/tot*100).toFixed(0)}%)</p><b>الدقة: افتتاحية ${avg(ph[0]).toFixed(0)}% · وسط/نهاية ${avg(ph[1]).toFixed(0)}%</b><p class="m">نقطة القوة: ${avg(ph[0])>=avg(ph[1])?'الافتتاحية':'اللعب بعد الافتتاحية'}</p></div></div>
-<div class="card"><b>أكثر 5 أخطاء تكررها</b><table>${W.map(x=>`<tr><td>${x[1]}</td><td>${x[2]} مرة</td><td class="m">${TX[x[0]]?TX[x[0]][2]:''}</td><td><button data-t="${x[0]}">تدرّب</button></td></tr>`).join('')||'<tr><td>لا أخطاء مسجلة 👏</td></tr>'}</table></div>
+<div class="card"><b>أكثر 5 أخطاء تكررها</b><table>${W.map(x=>`<tr><td>${x[1]}</td><td>${x[2]} مرة</td><td class="m">${TX[x[0]]?TX[x[0]][2]:''}</td><td><button data-t="${x[0]}">تدرّب</button></td></tr>`).join('')||'<tr><td>لا أخطاء مسجلة</td></tr>'}</table></div>
 <div class="card"><b>الافتتاحيات الأكثر استخدامًا</b><table>${Object.entries(op).sort((a,b)=>b[1][0]-a[1][0]).slice(0,6).map(([n,o])=>`<tr><td>${n}</td><td>${o[0]} مباراة</td><td>فوز ${(o[1]/o[0]*100).toFixed(0)}%</td><td>دقة ${avg(o[2]).toFixed(0)}%</td></tr>`).join('')}</table></div>
 <div class="card"><b>الدقة أسبوعيًا</b><table>${Object.entries(wk).slice(-4).map(([k,a])=>`<tr><td>${new Date(k*6048e5).toISOString().slice(0,10)}</td><td>${a.length} مباراة</td><td>${avg(a).toFixed(0)}%</td></tr>`).join('')}</table></div>
 <div class="card"><b>نجاحك في الألغاز</b><table>${pz.map(([k,v])=>`<tr><td>${TN(k)}</td><td>${v.ok}/${v.n}</td><td>${(v.ok/v.n*100).toFixed(0)}%</td></tr>`).join('')||'<tr><td class="m">لم تحل ألغازًا بعد.</td></tr>'}</table></div>`}
@@ -208,7 +409,7 @@ function mine(m){const L=[],lim={easier:30,normal:20,harder:10}[$('#df').value];
 if(m=='retry'&&!DB.fail[key])return;if(PT&&!t.includes(PT))return;L.push({key,fen:f[i],sol:[r.ev[i][2]],tag:t.find(x=>x!='opening'&&x!='endgame')||t[0]||'mistake',tags:t})})});return L}
 async function newPz(){if(busy)return;const m=$('#pm').value;$('#pmsg').textContent='…';let q;
 try{if(m=='li'){const th=$('#th').value,j=await(await fetch(`https://lichess.org/api/puzzle/next?${th=='mix'?'':'angle='+th+'&'}difficulty=${$('#df').value}`)).json(),g=new Chess();g.load_pgn(j.game.pgn);const s=j.puzzle.solution;if(!g.move({from:s[0].slice(0,2),to:s[0].slice(2,4),promotion:s[0][4]}))throw 0;g.undo();q={fen:g.fen(),sol:s,tag:j.puzzle.themes[0]||th,r:j.puzzle.rating}}
-else{const L=mine(m);if(!L.length){$('#pmsg').innerHTML=m=='retry'?'لا توجد ألغاز فاشلة 👏':'لا توجد أخطاء كافية — حلّل مباريات أولًا أو جرّب «ألغاز Lichess».';return}q=L[Math.random()*L.length|0]}}
+else{const L=mine(m);if(!L.length){$('#pmsg').innerHTML=m=='retry'?'لا توجد ألغاز فاشلة':'لا توجد أخطاء كافية — حلّل مباريات أولًا أو جرّب «ألغاز Lichess».';return}q=L[Math.random()*L.length|0]}}
 catch(e){$('#pmsg').textContent='تعذّر جلب لغز (تحقق من الاتصال).';return}
 P={...q,g:new Chess(q.fen),i:0,h:0,sel:null,done:0,bad:0,t0:Date.now()};pDraw();clearInterval(pi);pi=setInterval(()=>{if(!P||P.done)return clearInterval(pi);const s=(Date.now()-P.t0)/1e3|0;$('#ptm').textContent=s+'ث';if($('#tm').checked&&s>=45)fin(0)},500);
 $('#pmsg').innerHTML=`دورك: <b>${P.g.turn()=='w'?'الأبيض':'الأسود'}</b> — النوع: ${PT&&$('#pm').value=='mine'?'(مصفّى) ':''}${P.r?'التقييم '+P.r:'من أخطائك'}`}
@@ -219,7 +420,7 @@ pDraw();setTimeout(()=>{const o=P.sol[P.i],x=P.g.move({from:o.slice(0,2),to:o.sl
 else{P.bad++;SND.bad();shake($('#bdP'));P.sel=null;pDraw();$('#pmsg').innerHTML='<span class="no">ليست النقلة الصحيحة — حاول مجددًا.</span>'}}
 function fin(ok){if(P.done)return;P.done=1;const ok2=ok&&!P.bad&&!P.rv&&!P.h,s=DB.pz[P.tag]=DB.pz[P.tag]||{ok:0,n:0};s.n++;ok2&&s.ok++;
 if(P.key){ok2?delete DB.fail[P.key]:DB.fail[P.key]=1}sv();ok?SND.ok():SND.bad();const x=TX[P.tag];
-$('#pmsg').innerHTML=(ok?'<b class="ok">أحسنت! ✔</b>':'<b class="no">انتهى الوقت/الحل:</b>')+` الحل: <b>${san(P.fen,P.sol[0])}</b><br>${x?`${x[0]}: ${x[1]}<br>💡 ${x[2]}`:TN(P.tag)}`;pStat()}
+$('#pmsg').innerHTML=(ok?'<b class="ok">أحسنت! ✔</b>':'<b class="no">انتهى الوقت/الحل:</b>')+` الحل: <b>${san(P.fen,P.sol[0])}</b><br>${x?`${x[0]}: ${x[1]}<br>${x[2]}`:TN(P.tag)}`;pStat()}
 $('#pn').onclick=newPz;$('#pr').onclick=()=>{if(P&&!P.done){P.rv=1;P.g=new Chess(P.fen);pDraw([P.sol[0].slice(0,2),P.sol[0].slice(2,4)]);fin(0)}};
 $('#ph').onclick=()=>{if(!P||P.done)return;P.h++;const f=P.sol[P.i];if(P.h==1){pDraw([f.slice(0,2)]);$('#pmsg').textContent='تلميح 1: حرّك القطعة المضيئة.'}else if(P.h==2)$('#pmsg').textContent='تلميح 2: الفكرة — '+TN(P.tag);else{pDraw([f.slice(0,2),f.slice(2,4)]);$('#pmsg').textContent='تلميح 3: المربع المستهدف مضاء.'}};
 const pStat=()=>$('#pst').innerHTML='<table>'+Object.entries(DB.pz).map(([k,v])=>`<tr><td>${TN(k)}</td><td>${v.ok}/${v.n}</td><td>${(v.ok/v.n*100).toFixed(0)}%</td></tr>`).join('')+'</table>';
@@ -260,9 +461,18 @@ function ask(q){if(!q)return;$('#chat').insertAdjacentHTML('beforeend',`<div cla
 $('#chips').onclick=e=>e.target.tagName=='BUTTON'&&ask(e.target.textContent);$('#cs').onclick=()=>{ask($('#cq').value);$('#cq').value=''};$('#cq').onkeydown=e=>e.key=='Enter'&&$('#cs').click();
 ask('مرحبًا');
 /* ---------- nav ---------- */
-const TABS=[['an','التحليل','📊'],['pz','الألغاز','🧩'],['op','الافتتاحيات','📖'],['st','الإحصائيات','📈'],['co','المدرب','🎓']];
+const TABS=[['hm','الرئيسية',IC.hm],['an','التحليل',IC.an],['pz','الألغاز',IC.pz],['op','الافتتاحيات',IC.op],['st','الإحصائيات',IC.st],['co','المدرب',IC.co]];
 $('#nav').innerHTML=TABS.map(t=>`<button data-v="${t[0]}"><span>${t[2]}</span>${t[1]}</button>`).join('');
-function show(v){$$('section').forEach(s=>s.classList.toggle('on',s.id=='v-'+v));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));if(v=='st')stats();if(v=='pz'){pStat();P||drawBoard($('#bdP'),new Chess().fen(),{})}if(v=='op'&&O.i<0)drawBoard($('#bdO'),new Chess().fen(),{})}
+function show(v){$$('section').forEach(s=>s.classList.toggle('on',s.id=='v-'+v));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));if(v=='st')stats();if(v=='hm')home();if(v=='pz'){pStat();P||drawBoard($('#bdP'),new Chess().fen(),{})}if(v=='op'&&O.i<0)drawBoard($('#bdO'),new Chess().fen(),{})}
 $('#nav').onclick=e=>{const b=e.target.closest('button');b&&(b.dataset.v!='pz'&&(PT=''),show(b.dataset.v))};
-show('an');drawBoard($('#bdA'),new Chess().fen(),{});
+
+const F=[['an','تحليل كل نقلة','Stockfish يصنّف نقلاتك من «ممتازة» إلى «بلندر» ويشرح السبب.',IC.an],['an','تكتيكات لم تنتبه لها','شوكة، تثبيت، سيخ، كش مات وقطع معلقة فاتتك.',IC.pz],['pz','ألغاز من أخطائك','تدريبات تُولَّد من مبارياتك مع تلميحات وتتبّع للنجاح.',IC.pz],['op','مكتبة الافتتاحيات','تدرّب على الخطوط الرئيسية بتحريك القطع بنفسك.',IC.op],['st','نقاط ضعفك','أكثر 5 أخطاء تكررها وخطة علاج مخصصة.',IC.st],['co','المدرب بالعربية','اسأله عن أي نقلة أو عن خطتك للوصول إلى 2000.',IC.co]];
+const RO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});let hmI;
+function home(){const R=Object.values(DB.g).filter(r=>r.ev),z=Object.values(DB.pz).reduce((a,v)=>a+v.ok,0);
+$('#hs').innerHTML=[[R.length,'مباراة محللة'],[R.length?avg(R.map(r=>r.acc)).toFixed(0)+'%':'—','متوسط الدقة'],[z,'لغز محلول']].map(x=>`<div><b>${x[0]}</b><small>${x[1]}</small></div>`).join('');
+$('#fg').innerHTML=F.map((f,i)=>`<div class="fc rv" data-go="${f[0]}" style="transition-delay:${i*70}ms"><span class="fi">${f[3]}</span><b>${f[1]}</b><small>${f[2]}</small></div>`).join('');$$('.rv').forEach(e=>RO.observe(e));
+clearInterval(hmI);const L='e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4'.split(' ');let g=new Chess(),i=0;const d=()=>drawBoard($('#bdH'),g.fen(),{last:lastOf(g)});d();
+hmI=setInterval(()=>{if(!$('#v-hm').classList.contains('on'))return;if(i>=L.length){g=new Chess();i=0}else g.move(L[i++]);d()},1200)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){show(b.dataset.go);b.dataset.tab&&$('[data-rt='+b.dataset.tab+']').click();scrollTo(0,0)}});
+show('hm');drawBoard($('#bdA'),new Chess().fen(),{});
 </script></body></html>
