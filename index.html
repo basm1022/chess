@@ -13,12 +13,12 @@ button,select,input,textarea{font:inherit;color:var(--t);background:var(--p2);bo
 button{cursor:pointer;transition:.15s;border-bottom:3px solid #1a1d23}button:hover{background:#383f4c}button:active{transform:translateY(2px);border-bottom-width:1px}
 nav button{text-align:start;display:flex;gap:10px;align-items:center;padding:10px 12px;background:#20242c;font-weight:700}nav button span{font-size:20px}
 button.on{background:#3a3220;border-color:var(--a);color:var(--a)}
-main{margin-right:200px;padding:14px 18px;max-width:1180px}section{display:none}section.on{display:block;animation:in .3s}@keyframes in{from{opacity:0}}
-.an{display:grid;grid-template-columns:minmax(300px,600px) minmax(300px,1fr);gap:18px;align-items:start}.grid{display:grid;grid-template-columns:minmax(300px,520px) 1fr;gap:14px}
-@media(max-width:900px){.an,.grid{grid-template-columns:1fr}#sb{top:auto;width:100%;height:64px;flex-direction:row;padding:6px;border:0;border-top:1px solid #262b34}.lg{display:none}nav{flex-direction:row;gap:3px}nav button{flex:1;flex-direction:column;gap:0;font-size:11px;padding:4px;text-align:center;line-height:1.3}main{margin:0;padding:10px 8px 80px}}
+main{margin-right:200px;padding:14px 18px;max-width:none;width:calc(100% - 200px)}section{display:none}section.on{display:block;animation:in .3s}@keyframes in{from{opacity:0}}
+.an{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:18px;align-items:start}.an>div:first-child{min-width:0}.an>div:nth-child(2){min-width:0}.grid{display:grid;grid-template-columns:minmax(300px,520px) 1fr;gap:14px}
+@media(max-width:900px){main{width:100%}.an,.grid{grid-template-columns:1fr}#sb{top:auto;width:100%;height:64px;flex-direction:row;padding:6px;border:0;border-top:1px solid #262b34}.lg{display:none}nav{flex-direction:row;gap:3px}nav button{flex:1;flex-direction:column;gap:0;font-size:11px;padding:4px;text-align:center;line-height:1.3}main{margin:0;padding:10px 8px 80px}}
 .card{background:var(--p);border:1px solid #2b313c;border-radius:14px;padding:12px;margin-bottom:12px}
 .pl{display:flex;gap:10px;align-items:center;background:var(--p);border-radius:8px;padding:2px 12px;margin:0 0 6px 0;width:fit-content;min-width:150px;border:1px solid #2b313c;direction:ltr}.pl small{background:#15181d;border-radius:6px;padding:0 6px}
-.bw{display:flex;gap:6px;direction:ltr}#eb{width:18px;background:#2a2d33;border-radius:4px;position:relative;overflow:hidden;flex:none}
+.bw{display:flex;gap:6px;direction:ltr;align-items:stretch;width:100%;max-width:100%}#eb{width:18px;background:#2a2d33;border-radius:4px;position:relative;overflow:hidden;flex:none}
 #ebf{position:absolute;bottom:0;width:100%;background:#f1f1f1;height:50%;transition:height .6s}
 .board{flex:1;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border-radius:6px;overflow:hidden;box-shadow:0 14px 34px #0009;direction:ltr;user-select:none;container-type:inline-size}
 .sq{display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:9.5cqw;position:relative}.l{background:#eeeed2}.d{background:#769656}
@@ -55,7 +55,7 @@ button.on,nav button.on{background:rgba(61,220,151,.13);border-color:#3ddc9788;c
 .big{padding:10px 24px;font-size:16px;border-radius:14px}
 .ic{width:20px;height:20px;flex:none;display:block}nav button span{display:flex}.ctl button,.strip button,#flip,#snd,#o-,#o\+{display:flex;align-items:center;justify-content:center;padding:6px 10px}
 .pc{display:block;width:34px;height:34px}.lg .pc{width:36px;height:36px}.av .pc{width:48px;height:48px}
-.board{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:100%;min-width:0;border-radius:10px;box-shadow:0 20px 50px #000a,0 0 0 1px #ffffff12}.bw>.board{flex:1 1 0}
+.board{grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:100%;min-width:0;border-radius:10px;box-shadow:0 20px 50px #000a,0 0 0 1px #ffffff12}.bw>.board{flex:1 1 auto;width:100%;max-width: min(100%, 900px);min-width:0}
 .sq{min-width:0;min-height:0;overflow:hidden;font-size:0}.sq .pc{position:absolute;inset:4%;width:92%;height:92%;pointer-events:none;filter:drop-shadow(0 2px 2px #0006)}.last .pc{animation:pop .2s}
 .l{background:#e4ead7}.d{background:#6e9b78}.l .cd{color:#6e9b78}.d .cd{color:#e4ead7}.sq:hover{filter:brightness(1.07)}.cd{font-size:12px!important;font-size:clamp(8px,2.2cqw,13px)!important}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:68vh}h1{font-size:clamp(30px,4.6vw,54px);line-height:1.2;margin:0 0 14px;font-weight:700;letter-spacing:-.5px}.hero p{color:var(--m);font-size:18px;max-width:520px;margin:0 0 22px}
@@ -88,12 +88,12 @@ body.sv{--bg:#e2e2e2;--p:#f3f3f3;--p2:#e9e9e9;--t:#101114;--m:#5f636b;--a:#0a7a5
 .sv .bub2 small,.sv .bub2 b{color:#fff}.sv .bub2 .ok{color:#7bd88f}.sv .bub2 .no{color:#ff8a8a}.sv .g:hover,.sv .c,.sv .st{background:#e9e9e9}.sv td,.sv th{border-color:rgba(0,0,0,.1)}
 @media(max-width:900px){.hero{grid-template-columns:1fr}}
 
-.board-zoom{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;direction:ltr}
+.board-zoom{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;direction:ltr;max-width:900px}
 .board-zoom button{min-width:38px;padding:5px 10px;font-weight:700}
-.board-zoom input[type=range]{flex:1;min-width:100px;accent-color:var(--a);padding:0;background:transparent}
+.board-zoom input[type=range]{flex:0 1 150px;min-width:70px;accent-color:var(--a);padding:0;background:transparent}
 .board-zoom .zoom-value{font-size:12px;color:var(--m);min-width:48px;text-align:center}
-#bdA,#bdP,#bdO{width:min(100%,var(--board-size,420px));height:auto;aspect-ratio:1;margin-inline:auto;flex:none}
-.bw>.board{flex:0 0 auto}
+#bdA,#bdP,#bdO{width:min(100%,var(--board-size,820px));height:auto;aspect-ratio:1;margin-inline:auto;flex:none}
+.bw>.board{flex:1 1 auto;width:min(100%,var(--board-size,820px));max-width:900px}
 @media(max-width:900px){#bdA,#bdP,#bdO{width:min(100%,var(--board-size,420px))}}
 </style></head><body class="sv">
 <script>setTimeout(function(){var l=document.getElementById("ld0");if(l){l.style.display="none"}},5000)</script>
@@ -277,7 +277,7 @@ body.sv{--bg:#e2e2e2;--p:#f3f3f3;--p2:#e9e9e9;--t:#101114;--m:#5f636b;--a:#0a7a5
 <div class="hbd rv"><div id="bdH" class="board"></div></div></div><div class="mq"><div><span>/ تحليل /</span><span>/ ألغاز /</span><span>/ افتتاحيات /</span><span>/ Stockfish /</span><span>/ 2000 Elo /</span><span>/ تكتيكات /</span><span>/ تحليل /</span><span>/ ألغاز /</span><span>/ افتتاحيات /</span><span>/ Stockfish /</span><span>/ 2000 Elo /</span><span>/ تكتيكات /</span></div></div><div class="fg" id="fg"></div></section>
 <section id="v-an"><div class="an"><div>
 <div class="pl" id="pt"></div>
-<div class="board-zoom" data-board-zoom="bdA"><button type="button" data-zoom="out" aria-label="تصغير الرقعة">−</button><input type="range" min="220" max="720" step="10" value="420" aria-label="حجم الرقعة"><button type="button" data-zoom="in" aria-label="تكبير الرقعة">+</button><button type="button" data-zoom="reset">ملاءمة</button><span class="zoom-value">420px</span></div><div class="bw"><div id="eb"><div id="ebf"></div></div><div id="bdA" class="board"></div></div>
+<div class="board-zoom" data-board-zoom="bdA"><button type="button" data-zoom="out" aria-label="تصغير الرقعة">−</button><input type="range" min="260" max="1000" step="10" value="820" aria-label="حجم الرقعة"><button type="button" data-zoom="in" aria-label="تكبير الرقعة">+</button><button type="button" data-zoom="reset">ملاءمة</button><span class="zoom-value">820px</span></div><div class="bw"><div id="eb"><div id="ebf"></div></div><div id="bdA" class="board"></div></div>
 <div class="pl" id="pbm" style="margin-top:6px"></div>
 <div class="strip"><button data-n="-"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-8 7 8 7"/></svg></button><div id="ml"></div><button data-n="+"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l8 7-8 7"/></svg></button></div>
 <div class="ctl"><button data-n="s"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg></button><span id="ebt"></span><button data-n="e"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5v14M5 5l9 7-9 7z"/></svg></button><button id="flip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v14M3 14l4 4 4-4M17 20V6M13 10l4-4 4 4"/></svg></button></div></div>
@@ -289,7 +289,7 @@ body.sv{--bg:#e2e2e2;--p:#f3f3f3;--p2:#e9e9e9;--t:#101114;--m:#5f636b;--a:#0a7a5
 <div class="row"><small>عمق التحليل</small><select id="dp"><option>10</option><option selected>12</option><option>14</option></select><small>أنا ألعب بـ</small><select id="mc"><option value="">تلقائي</option><option value="w">الأبيض</option><option value="b">الأسود</option></select><button id="ba">حلّل آخر 5</button></div>
 <div id="gl"></div></div></div></div></div></section>
 
-<section id="v-pz"><div class="grid"><div><div class="board-zoom" data-board-zoom="bdP"><button type="button" data-zoom="out" aria-label="تصغير الرقعة">−</button><input type="range" min="220" max="720" step="10" value="420" aria-label="حجم الرقعة"><button type="button" data-zoom="in" aria-label="تكبير الرقعة">+</button><button type="button" data-zoom="reset">ملاءمة</button><span class="zoom-value">420px</span></div><div id="bdP" class="board"></div></div><div>
+<section id="v-pz"><div class="grid"><div><div class="board-zoom" data-board-zoom="bdP"><button type="button" data-zoom="out" aria-label="تصغير الرقعة">−</button><input type="range" min="260" max="1000" step="10" value="820" aria-label="حجم الرقعة"><button type="button" data-zoom="in" aria-label="تكبير الرقعة">+</button><button type="button" data-zoom="reset">ملاءمة</button><span class="zoom-value">820px</span></div><div id="bdP" class="board"></div></div><div>
 <div class="card"><div class="row"><select id="pm"><option value="mine">من أخطائي</option><option value="retry">إعادة الفاشلة</option><option value="li">ألغاز Lichess</option></select>
 <select id="th"><option value="mix">أي موضوع</option><option value="fork">شوكة</option><option value="pin">تثبيت</option><option value="skewer">سيخ</option><option value="discoveredAttack">هجوم مكتشف</option><option value="mateIn1">مات في 1</option><option value="mateIn2">مات في 2</option><option value="mateIn3">مات في 3</option><option value="backRankMate">الصف الأخير</option><option value="hangingPiece">قطعة معلقة</option><option value="trappedPiece">قطعة محاصرة</option><option value="deflection">إبعاد</option><option value="attraction">طُعم</option><option value="intermezzo">نقلة بينية</option><option value="capturingDefender">إزالة المدافع</option></select>
 <select id="df"><option value="easier">سهل</option><option value="normal" selected>متوسط</option><option value="harder">صعب</option></select>
@@ -298,7 +298,7 @@ body.sv{--bg:#e2e2e2;--p:#f3f3f3;--p2:#e9e9e9;--t:#101114;--m:#5f636b;--a:#0a7a5
 <div id="pmsg" class="m">اضغط «لغز جديد».</div></div>
 <div class="card"><b>نسبة نجاحك حسب النوع</b><div id="pst"></div></div></div></div></section>
 
-<section id="v-op"><div class="grid"><div><div class="board-zoom" data-board-zoom="bdO"><button type="button" data-zoom="out" aria-label="تصغير الرقعة">−</button><input type="range" min="220" max="720" step="10" value="420" aria-label="حجم الرقعة"><button type="button" data-zoom="in" aria-label="تكبير الرقعة">+</button><button type="button" data-zoom="reset">ملاءمة</button><span class="zoom-value">420px</span></div><div id="bdO" class="board"></div>
+<section id="v-op"><div class="grid"><div><div class="board-zoom" data-board-zoom="bdO"><button type="button" data-zoom="out" aria-label="تصغير الرقعة">−</button><input type="range" min="260" max="1000" step="10" value="820" aria-label="حجم الرقعة"><button type="button" data-zoom="in" aria-label="تكبير الرقعة">+</button><button type="button" data-zoom="reset">ملاءمة</button><span class="zoom-value">820px</span></div><div id="bdO" class="board"></div>
 <div class="ctl"><button id="o-"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-8 7 8 7"/></svg></button><button id="o+"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l8 7-8 7"/></svg></button><button id="ot">تدرّب</button></div></div>
 <div><div class="card" id="ol"></div><div class="card" id="oi">اختر افتتاحية.</div></div></div></section>
 
@@ -523,7 +523,7 @@ document.querySelectorAll('[data-board-zoom]').forEach(toolbar=>{
    if(!btn)return;
    if(btn.dataset.zoom==='in') range.value=Math.min(+range.max,+range.value+40);
    if(btn.dataset.zoom==='out') range.value=Math.max(+range.min,+range.value-40);
-   if(btn.dataset.zoom==='reset') range.value=Math.min(420,Math.floor(board.parentElement.clientWidth/10)*10);
+   if(btn.dataset.zoom==='reset') range.value=Math.min(1000,Math.max(260,Math.floor(board.parentElement.clientWidth/10)*10));
    apply();
  });
  range.addEventListener('input',apply);
