@@ -87,6 +87,14 @@ body.sv{--bg:#e2e2e2;--p:#f3f3f3;--p2:#e9e9e9;--t:#101114;--m:#5f636b;--a:#0a7a5
 .sv .rg b,.sv .pl small{background:#e2e2e2}.sv .mv.cur{background:#101114;color:#fff;box-shadow:none}.sv .av,.sv .fi,.sv .bub2,.sv .u{background:#101114;color:#fff}
 .sv .bub2 small,.sv .bub2 b{color:#fff}.sv .bub2 .ok{color:#7bd88f}.sv .bub2 .no{color:#ff8a8a}.sv .g:hover,.sv .c,.sv .st{background:#e9e9e9}.sv td,.sv th{border-color:rgba(0,0,0,.1)}
 @media(max-width:900px){.hero{grid-template-columns:1fr}}
+
+.board-zoom{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;direction:ltr}
+.board-zoom button{min-width:38px;padding:5px 10px;font-weight:700}
+.board-zoom input[type=range]{flex:1;min-width:100px;accent-color:var(--a);padding:0;background:transparent}
+.board-zoom .zoom-value{font-size:12px;color:var(--m);min-width:48px;text-align:center}
+#bdA,#bdP,#bdO{width:min(100%,var(--board-size,420px));height:auto;aspect-ratio:1;margin-inline:auto;flex:none}
+.bw>.board{flex:0 0 auto}
+@media(max-width:900px){#bdA,#bdP,#bdO{width:min(100%,var(--board-size,420px))}}
 </style></head><body class="sv">
 <script>setTimeout(function(){var l=document.getElementById("ld0");if(l){l.style.display="none"}},5000)</script>
 <!-- Chess pieces: Cburnett (CC BY-SA 3.0), via cm-chessboard -->
@@ -269,7 +277,7 @@ body.sv{--bg:#e2e2e2;--p:#f3f3f3;--p2:#e9e9e9;--t:#101114;--m:#5f636b;--a:#0a7a5
 <div class="hbd rv"><div id="bdH" class="board"></div></div></div><div class="mq"><div><span>/ تحليل /</span><span>/ ألغاز /</span><span>/ افتتاحيات /</span><span>/ Stockfish /</span><span>/ 2000 Elo /</span><span>/ تكتيكات /</span><span>/ تحليل /</span><span>/ ألغاز /</span><span>/ افتتاحيات /</span><span>/ Stockfish /</span><span>/ 2000 Elo /</span><span>/ تكتيكات /</span></div></div><div class="fg" id="fg"></div></section>
 <section id="v-an"><div class="an"><div>
 <div class="pl" id="pt"></div>
-<div class="bw"><div id="eb"><div id="ebf"></div></div><div id="bdA" class="board"></div></div>
+<div class="board-zoom" data-board-zoom="bdA"><button type="button" data-zoom="out" aria-label="تصغير الرقعة">−</button><input type="range" min="220" max="720" step="10" value="420" aria-label="حجم الرقعة"><button type="button" data-zoom="in" aria-label="تكبير الرقعة">+</button><button type="button" data-zoom="reset">ملاءمة</button><span class="zoom-value">420px</span></div><div class="bw"><div id="eb"><div id="ebf"></div></div><div id="bdA" class="board"></div></div>
 <div class="pl" id="pbm" style="margin-top:6px"></div>
 <div class="strip"><button data-n="-"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-8 7 8 7"/></svg></button><div id="ml"></div><button data-n="+"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l8 7-8 7"/></svg></button></div>
 <div class="ctl"><button data-n="s"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M19 5l-9 7 9 7z"/></svg></button><span id="ebt"></span><button data-n="e"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5v14M5 5l9 7-9 7z"/></svg></button><button id="flip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v14M3 14l4 4 4-4M17 20V6M13 10l4-4 4 4"/></svg></button></div></div>
@@ -281,7 +289,7 @@ body.sv{--bg:#e2e2e2;--p:#f3f3f3;--p2:#e9e9e9;--t:#101114;--m:#5f636b;--a:#0a7a5
 <div class="row"><small>عمق التحليل</small><select id="dp"><option>10</option><option selected>12</option><option>14</option></select><small>أنا ألعب بـ</small><select id="mc"><option value="">تلقائي</option><option value="w">الأبيض</option><option value="b">الأسود</option></select><button id="ba">حلّل آخر 5</button></div>
 <div id="gl"></div></div></div></div></div></section>
 
-<section id="v-pz"><div class="grid"><div><div id="bdP" class="board"></div></div><div>
+<section id="v-pz"><div class="grid"><div><div class="board-zoom" data-board-zoom="bdP"><button type="button" data-zoom="out" aria-label="تصغير الرقعة">−</button><input type="range" min="220" max="720" step="10" value="420" aria-label="حجم الرقعة"><button type="button" data-zoom="in" aria-label="تكبير الرقعة">+</button><button type="button" data-zoom="reset">ملاءمة</button><span class="zoom-value">420px</span></div><div id="bdP" class="board"></div></div><div>
 <div class="card"><div class="row"><select id="pm"><option value="mine">من أخطائي</option><option value="retry">إعادة الفاشلة</option><option value="li">ألغاز Lichess</option></select>
 <select id="th"><option value="mix">أي موضوع</option><option value="fork">شوكة</option><option value="pin">تثبيت</option><option value="skewer">سيخ</option><option value="discoveredAttack">هجوم مكتشف</option><option value="mateIn1">مات في 1</option><option value="mateIn2">مات في 2</option><option value="mateIn3">مات في 3</option><option value="backRankMate">الصف الأخير</option><option value="hangingPiece">قطعة معلقة</option><option value="trappedPiece">قطعة محاصرة</option><option value="deflection">إبعاد</option><option value="attraction">طُعم</option><option value="intermezzo">نقلة بينية</option><option value="capturingDefender">إزالة المدافع</option></select>
 <select id="df"><option value="easier">سهل</option><option value="normal" selected>متوسط</option><option value="harder">صعب</option></select>
@@ -290,7 +298,7 @@ body.sv{--bg:#e2e2e2;--p:#f3f3f3;--p2:#e9e9e9;--t:#101114;--m:#5f636b;--a:#0a7a5
 <div id="pmsg" class="m">اضغط «لغز جديد».</div></div>
 <div class="card"><b>نسبة نجاحك حسب النوع</b><div id="pst"></div></div></div></div></section>
 
-<section id="v-op"><div class="grid"><div><div id="bdO" class="board"></div>
+<section id="v-op"><div class="grid"><div><div class="board-zoom" data-board-zoom="bdO"><button type="button" data-zoom="out" aria-label="تصغير الرقعة">−</button><input type="range" min="220" max="720" step="10" value="420" aria-label="حجم الرقعة"><button type="button" data-zoom="in" aria-label="تكبير الرقعة">+</button><button type="button" data-zoom="reset">ملاءمة</button><span class="zoom-value">420px</span></div><div id="bdO" class="board"></div>
 <div class="ctl"><button id="o-"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-8 7 8 7"/></svg></button><button id="o+"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l8 7-8 7"/></svg></button><button id="ot">تدرّب</button></div></div>
 <div><div class="card" id="ol"></div><div class="card" id="oi">اختر افتتاحية.</div></div></div></section>
 
@@ -499,5 +507,28 @@ function nav(v,tab){if($('#v-'+v).classList.contains('on')){tab&&$('[data-rt='+t
 try{if(localStorage.cc_th=='d')document.body.classList.remove('sv')}catch(e){}
 $('#thb').onclick=()=>{const v=document.body.classList.toggle('sv')?'s':'d';try{localStorage.cc_th=v}catch(e){}};
 (()=>{const l=$('#ld0'),n=$('#ld0 b');let v=0;const t=setInterval(()=>{v=Math.min(100,v+Math.ceil(Math.random()*11));n.textContent=v;if(v>=100){clearInterval(t);setTimeout(()=>l.classList.add('done'),250);setTimeout(()=>l.remove(),1200)}},70)})();
+
+/* تكبير وتصغير رقعة الشطرنج */
+document.querySelectorAll('[data-board-zoom]').forEach(toolbar=>{
+ const board=document.getElementById(toolbar.dataset.boardZoom);
+ const range=toolbar.querySelector('input[type="range"]');
+ const label=toolbar.querySelector('.zoom-value');
+ const apply=()=>{
+   const size=Number(range.value);
+   board.style.setProperty('--board-size',size+'px');
+   label.textContent=size+'px';
+ };
+ toolbar.addEventListener('click',e=>{
+   const btn=e.target.closest('[data-zoom]');
+   if(!btn)return;
+   if(btn.dataset.zoom==='in') range.value=Math.min(+range.max,+range.value+40);
+   if(btn.dataset.zoom==='out') range.value=Math.max(+range.min,+range.value-40);
+   if(btn.dataset.zoom==='reset') range.value=Math.min(420,Math.floor(board.parentElement.clientWidth/10)*10);
+   apply();
+ });
+ range.addEventListener('input',apply);
+ apply();
+});
+
 show('hm');drawBoard($('#bdA'),new Chess().fen(),{});
 </script></body></html>
