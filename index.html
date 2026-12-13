@@ -68,7 +68,26 @@ button.on,nav button.on{background:rgba(61,220,151,.13);border-color:#3ddc9788;c
 .mv.cur{background:rgba(61,220,151,.15);box-shadow:0 0 0 2px var(--a)}.av{background:rgba(61,220,151,.12)}.bub2{background:#eef2f4}
 @media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0;gap:24px}.hbd{order:-1}.hs{gap:18px}}
 @media(prefers-reduced-motion:reduce){*,body::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-</style></head><body>
+
+:root{--ldbg:#080b12;--trbg:#0d1118}
+.sl{font-size:14px;letter-spacing:.5px;color:var(--m);direction:ltr;display:inline-block;margin-bottom:10px}.ft{display:block;text-align:center;margin:40px 0 0}
+#ld0{position:fixed;inset:0;z-index:100;background:var(--ldbg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:transform .8s cubic-bezier(.7,0,.2,1)}#ld0.done{transform:translateY(-100%)}
+#ld0 .pc{width:86px;height:86px;animation:pl 1.2s ease-in-out infinite alternate}@keyframes pl{to{transform:translateY(-8px) rotate(-6deg)}}
+.cn{display:flex;gap:10px;align-items:baseline;direction:ltr}.cn b{font-size:44px;font-variant-numeric:tabular-nums}
+#tr{position:fixed;inset:0;z-index:90;background:var(--trbg);display:grid;place-items:center;transform:translateY(100%);transition:transform .34s cubic-bezier(.7,0,.2,1);pointer-events:none}#tr.on{transform:none}#tr .pc{width:70px;height:70px}
+.mq{direction:ltr;overflow:hidden;white-space:nowrap;border-block:1px solid rgba(128,128,128,.25);padding:10px 0;margin-top:10px}.mq div{display:inline-block;animation:mq 30s linear infinite}.mq span{font-size:22px;font-weight:700;margin-inline:22px}@keyframes mq{to{transform:translateX(-50%)}}
+h1{font-size:clamp(40px,7vw,92px);line-height:1.05;letter-spacing:-1px}.hero{grid-template-columns:1.25fr .75fr}
+body.sv{--bg:#e2e2e2;--p:#f3f3f3;--p2:#e9e9e9;--t:#101114;--m:#5f636b;--a:#0a7a52;--ldbg:#e2e2e2;--trbg:#101114;background:#e2e2e2}
+.sv::before{background:radial-gradient(700px 500px at 85% 0,#fff,transparent),radial-gradient(600px 500px at 0 100%,#cfd3d8,transparent)}
+.sv #sb,.sv .card,.sv .pl,.sv .strip,.sv .rg,.sv .fc,.sv .hbd{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.09);box-shadow:none}.sv #sb{background:#d5d5d5}
+.sv button,.sv select,.sv input,.sv textarea{background:rgba(255,255,255,.7);border-color:rgba(0,0,0,.12);color:var(--t)}.sv button:hover{background:#fff;border-color:#101114}
+.sv nav button{background:transparent}.sv button.on,.sv nav button.on{background:#101114;color:#fff;border-color:#101114}
+.sv .pri,.sv #ld,.sv #pn,.sv #cs,.sv #an,.sv #pgo,.sv #ba{background:#101114!important;color:#fff!important;box-shadow:none}
+.sv .l{background:#f1f1f1}.sv .d{background:#8f9aa6}.sv .l .cd{color:#8f9aa6}.sv .d .cd{color:#f1f1f1}.sv .board{box-shadow:0 20px 40px #0002}
+.sv .rg b,.sv .pl small{background:#e2e2e2}.sv .mv.cur{background:#101114;color:#fff;box-shadow:none}.sv .av,.sv .fi,.sv .bub2,.sv .u{background:#101114;color:#fff}
+.sv .bub2 small,.sv .bub2 b{color:#fff}.sv .bub2 .ok{color:#7bd88f}.sv .bub2 .no{color:#ff8a8a}.sv .g:hover,.sv .c,.sv .st{background:#e9e9e9}.sv td,.sv th{border-color:rgba(0,0,0,.1)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+</style></head><body class="sv">
 <!-- Chess pieces: Cburnett (CC BY-SA 3.0), via cm-chessboard -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     
@@ -240,12 +259,13 @@ button.on,nav button.on{background:rgba(61,220,151,.13);border-color:#3ddc9788;c
               id="Shape"/>
     </g>
 </svg>
-<aside id="sb"><div class="lg"><svg class="pc" viewBox="0 0 40 40"><use href="#wn"/></svg><b>مدرّب</b></div><nav id="nav"></nav><button id="snd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6"/></svg></button></aside>
+<div id="ld0"><svg class="pc" viewBox="0 0 40 40"><use href="#wn"/></svg><span class="sl">/ chess-coach /</span><div class="cn"><b>0</b><small>loading</small></div></div><div id="tr"><svg class="pc" viewBox="0 0 40 40"><use href="#wn"/></svg></div>
+<aside id="sb"><div class="lg"><svg class="pc" viewBox="0 0 40 40"><use href="#wn"/></svg><b>مدرّب</b></div><nav id="nav"></nav><button id="snd"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6"/></svg></button><button id="thb" title="الثيم"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></aside>
 <main>
-<section id="v-hm" class="on"><div class="hero"><div class="rv"><h1>درّب عقلك الشطرنجي بدقّة المحرّك</h1>
+<section id="v-hm" class="on"><div class="hero"><div class="rv"><span class="sl">/ chess-coach /</span><h1>حان وقت التمرّد على أخطائك.</h1>
 <p>حلّل مبارياتك بـ Stockfish، اكتشف التكتيكات التي فاتتك، وحوّل أخطاءك إلى تدريبات تقودك نحو 2000 Elo.</p>
 <div class="row"><button class="pri big" data-go="an" data-tab="g">حلّل مباراة</button><button class="big" data-go="pz">ابدأ لغزًا</button></div><div class="hs" id="hs"></div></div>
-<div class="hbd rv"><div id="bdH" class="board"></div></div></div><div class="fg" id="fg"></div></section>
+<div class="hbd rv"><div id="bdH" class="board"></div></div></div><div class="mq"><div><span>/ تحليل /</span><span>/ ألغاز /</span><span>/ افتتاحيات /</span><span>/ Stockfish /</span><span>/ 2000 Elo /</span><span>/ تكتيكات /</span><span>/ تحليل /</span><span>/ ألغاز /</span><span>/ افتتاحيات /</span><span>/ Stockfish /</span><span>/ 2000 Elo /</span><span>/ تكتيكات /</span></div></div><div class="fg" id="fg"></div></section>
 <section id="v-an"><div class="an"><div>
 <div class="pl" id="pt"></div>
 <div class="bw"><div id="eb"><div id="ebf"></div></div><div id="bdA" class="board"></div></div>
@@ -277,7 +297,7 @@ button.on,nav button.on{background:rgba(61,220,151,.13);border-color:#3ddc9788;c
 
 <section id="v-co"><div class="card"><div id="chat"></div><div class="row" id="chips" style="margin-top:8px"></div>
 <div class="row"><input id="cq" placeholder="اسأل المدرب..."><button id="cs">إرسال</button></div></div></section>
-</main>
+<footer class="sl ft">/ chess-coach / © 2026</footer></main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const V={P:1,N:3,B:3,R:5,Q:9,K:99},G={P:'♟',N:'♞',B:'♝',R:'♜',Q:'♛',K:'♚'};
@@ -464,7 +484,7 @@ ask('مرحبًا');
 const TABS=[['hm','الرئيسية',IC.hm],['an','التحليل',IC.an],['pz','الألغاز',IC.pz],['op','الافتتاحيات',IC.op],['st','الإحصائيات',IC.st],['co','المدرب',IC.co]];
 $('#nav').innerHTML=TABS.map(t=>`<button data-v="${t[0]}"><span>${t[2]}</span>${t[1]}</button>`).join('');
 function show(v){$$('section').forEach(s=>s.classList.toggle('on',s.id=='v-'+v));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));if(v=='st')stats();if(v=='hm')home();if(v=='pz'){pStat();P||drawBoard($('#bdP'),new Chess().fen(),{})}if(v=='op'&&O.i<0)drawBoard($('#bdO'),new Chess().fen(),{})}
-$('#nav').onclick=e=>{const b=e.target.closest('button');b&&(b.dataset.v!='pz'&&(PT=''),show(b.dataset.v))};
+$('#nav').onclick=e=>{const b=e.target.closest('button');b&&(b.dataset.v!='pz'&&(PT=''),nav(b.dataset.v))};
 
 const F=[['an','تحليل كل نقلة','Stockfish يصنّف نقلاتك من «ممتازة» إلى «بلندر» ويشرح السبب.',IC.an],['an','تكتيكات لم تنتبه لها','شوكة، تثبيت، سيخ، كش مات وقطع معلقة فاتتك.',IC.pz],['pz','ألغاز من أخطائك','تدريبات تُولَّد من مبارياتك مع تلميحات وتتبّع للنجاح.',IC.pz],['op','مكتبة الافتتاحيات','تدرّب على الخطوط الرئيسية بتحريك القطع بنفسك.',IC.op],['st','نقاط ضعفك','أكثر 5 أخطاء تكررها وخطة علاج مخصصة.',IC.st],['co','المدرب بالعربية','اسأله عن أي نقلة أو عن خطتك للوصول إلى 2000.',IC.co]];
 const RO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});let hmI;
@@ -473,6 +493,10 @@ $('#hs').innerHTML=[[R.length,'مباراة محللة'],[R.length?avg(R.map(r=>
 $('#fg').innerHTML=F.map((f,i)=>`<div class="fc rv" data-go="${f[0]}" style="transition-delay:${i*70}ms"><span class="fi">${f[3]}</span><b>${f[1]}</b><small>${f[2]}</small></div>`).join('');$$('.rv').forEach(e=>RO.observe(e));
 clearInterval(hmI);const L='e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4'.split(' ');let g=new Chess(),i=0;const d=()=>drawBoard($('#bdH'),g.fen(),{last:lastOf(g)});d();
 hmI=setInterval(()=>{if(!$('#v-hm').classList.contains('on'))return;if(i>=L.length){g=new Chess();i=0}else g.move(L[i++]);d()},1200)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){show(b.dataset.go);b.dataset.tab&&$('[data-rt='+b.dataset.tab+']').click();scrollTo(0,0)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)nav(b.dataset.go,b.dataset.tab)});
+function nav(v,tab){if($('#v-'+v).classList.contains('on')){tab&&$('[data-rt='+tab+']').click();return}const t=$('#tr');t.classList.add('on');setTimeout(()=>{show(v);tab&&$('[data-rt='+tab+']').click();scrollTo(0,0);t.classList.remove('on')},340)}
+if(localStorage.cc_th=='d')document.body.classList.remove('sv');
+$('#thb').onclick=()=>localStorage.cc_th=document.body.classList.toggle('sv')?'s':'d';
+(()=>{const l=$('#ld0'),n=$('#ld0 b');let v=0;const t=setInterval(()=>{v=Math.min(100,v+Math.ceil(Math.random()*11));n.textContent=v;if(v>=100){clearInterval(t);setTimeout(()=>l.classList.add('done'),250);setTimeout(()=>l.remove(),1200)}},70)})();
 show('hm');drawBoard($('#bdA'),new Chess().fen(),{});
 </script></body></html>
